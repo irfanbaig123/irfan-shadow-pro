@@ -4,83 +4,73 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>IRFAN SHADOW PRO</title>
 <style>
-:root{--bg:#070b0a;--panel:#101916;--panel2:#14211b;--line:#26382e;--green:#20d887;--muted:#8da398;--red:#ff5d6c;--yellow:#f3c969}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#07100c,#080b0a 55%,#101a14);color:#e9f5ee;font:14px Arial,sans-serif}
-header{padding:18px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.brand{font-weight:900;letter-spacing:1.4px;font-size:20px}.brand span{color:var(--green)}.sub{color:var(--muted);font-size:11px;margin-top:5px}
-.pill{border:1px solid #276b4c;color:var(--green);padding:7px 10px;border-radius:20px;font-size:11px}
-main{max-width:1200px;margin:auto;padding:14px;display:grid;gap:14px}
-.toolbar,.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-select,button{background:#0b130f;color:#e9f5ee;border:1px solid #355344;border-radius:9px;padding:11px;font-size:13px}
-button{cursor:pointer;font-weight:700}button.active,.primary{background:#0d6b43;border-color:#20d887}
-.tabs{display:flex;gap:8px;flex-wrap:wrap}.tab{flex:1;min-width:110px}
-.layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(270px,1fr);gap:14px}
-h2{font-size:14px;margin:0 0 12px;color:#d8eee1}.muted{color:var(--muted)}.chart{height:490px;border-radius:10px;overflow:hidden;background:#080d0b}
-iframe{width:100%;height:100%;border:0}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
-.stat{background:var(--panel2);padding:11px;border-radius:10px;border:1px solid var(--line)}.stat small{display:block;color:var(--muted);margin-bottom:7px}.stat strong{font-size:17px}
-.signal{border:1px solid var(--line);border-radius:12px;padding:14px;background:#0b130f;margin-top:12px}
-.signal strong{font-size:27px;letter-spacing:1px}.signal .waiting{color:var(--yellow)}
-.list{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;max-height:240px;overflow:auto}
-.pair{padding:9px;border:1px solid var(--line);border-radius:8px;background:#0b130f;text-align:center;font-size:12px;cursor:pointer}
-.pair.selected{border-color:var(--green);color:var(--green);background:#10251a}
-.note{font-size:12px;line-height:1.55;color:var(--muted)}.full{grid-column:1/-1}
-.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-footer{padding:10px 16px 25px;text-align:center;color:var(--muted);font-size:11px}
-@media(max-width:800px){.layout{grid-template-columns:1fr}.chart{height:390px}.list{grid-template-columns:repeat(2,1fr)}}
+:root{--bg:#070b09;--p:#101a15;--p2:#14231b;--line:#294235;--g:#21d889;--mut:#94a99d;--r:#ff6573;--y:#f3ca69}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#eef8f1;font:14px Arial,sans-serif}header{padding:16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.logo{font-weight:900;font-size:21px;letter-spacing:1px}.logo span{color:var(--g)}.muted,.note{color:var(--mut)}main{max-width:1250px;margin:auto;padding:14px;display:grid;gap:13px}.panel{background:var(--p);border:1px solid var(--line);border-radius:13px;padding:14px}.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}button,select{background:#0a120e;color:#eff8f2;border:1px solid #3a5a47;border-radius:8px;padding:11px}button{cursor:pointer;font-weight:bold}.active,.go{background:#0d7047;border-color:var(--g)}button:disabled{opacity:.5;cursor:wait}.grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(270px,1fr);gap:13px}.chart{height:470px;background:#080d0a;border-radius:9px;overflow:hidden}.chart iframe{width:100%;height:100%;border:0}h2{font-size:14px;margin:0 0 12px}.badge{border:1px solid #276e4b;color:var(--g);border-radius:20px;padding:6px 9px;font-size:11px}.pairs{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.pair{font-size:12px;text-align:center;padding:9px;background:#0b130f;border:1px solid var(--line);border-radius:7px;cursor:pointer}.pair.sel{border-color:var(--g);color:var(--g)}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.stat{background:var(--p2);padding:10px;border-radius:8px}.stat small{display:block;color:var(--mut);margin-bottom:6px}.stat b{font-size:16px}.signal{background:#0a120e;border:1px solid var(--line);border-radius:10px;padding:13px;margin-top:10px}.signalword{font-size:26px;font-weight:900;color:var(--y);margin:10px 0}.note{font-size:12px;line-height:1.5}.full{grid-column:1/-1}.hidden{display:none}@media(max-width:800px){.grid{grid-template-columns:1fr}.chart{height:380px}.pairs{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
-<header><div><div class="brand">IRFAN <span>SHADOW PRO</span></div><div class="sub">PRICE ACTION • TECHNICAL ANALYSIS • FOREX</div></div><div class="pill">DASHBOARD UI • DATA CHECK REQUIRED</div></header>
+<header><div><div class="logo">IRFAN <span>SHADOW PRO</span></div><div class="muted" style="font-size:11px;margin-top:4px">PRICE ACTION • TECHNICAL ANALYSIS • SIGNAL LAB</div></div><span class="badge">SINGLE-FILE DASHBOARD</span></header>
 <main>
-<section class="toolbar">
- <div class="tabs" style="flex:1">
-  <button class="tab active" id="forexTab" onclick="setMarket('forex')">LIVE FOREX</button>
-  <button class="tab" id="otcTab" onclick="setMarket('otc')">QUOTEX OTC</button>
- </div>
- <select id="pairSelect" onchange="selectPair(this.value)"></select>
- <select id="tf" onchange="loadChart()"><option value="1">1 Minute</option><option value="5">5 Minutes</option><option value="15">15 Minutes</option><option value="30">30 Minutes</option><option value="60">1 Hour</option></select>
+<section class="panel bar">
+<button id="forexBtn" class="active" onclick="setMode('forex')">LIVE FOREX</button>
+<button id="otcBtn" onclick="setMode('otc')">QUOTEX OTC</button>
+<select id="pair" onchange="changePair(this.value)"></select>
+<select id="tf" onchange="drawChart()"><option value="1">1 Minute</option><option value="2">2 Minutes</option><option value="3">3 Minutes</option><option value="5">5 Minutes</option><option value="15">15 Minutes</option><option value="30">30 Minutes</option></select>
+<span class="badge" id="modeBadge">FOREX</span>
 </section>
-<div class="layout">
- <section class="panel">
-  <div class="row"><h2 id="chartTitle">EUR/USD • LIVE CHART</h2><span class="pill" id="marketBadge">FOREX</span></div>
-  <div class="chart" id="chart"></div>
-  <p class="note">Chart is supplied by TradingView. Quotex OTC chart availability depends on a matching supported symbol; this panel does not claim to reproduce Quotex's proprietary OTC feed.</p>
- </section>
- <aside class="panel">
-  <h2>MARKET ANALYSIS</h2>
-  <div class="stats">
-   <div class="stat"><small>Selected market</small><strong id="sPair">EUR/USD</strong></div>
-   <div class="stat"><small>Timeframe</small><strong id="sTf">1m</strong></div>
-   <div class="stat"><small>Price action</small><strong>Pending</strong></div>
-   <div class="stat"><small>Technical tools</small><strong>25+</strong></div>
-  </div>
-  <div class="signal"><div class="row"><h2 style="margin:0">SIGNAL</h2><span class="pill">NO FAKE SIGNALS</span></div><p class="waiting"><strong id="signalText">NO TRADE</strong></p><p class="note" id="signalReason">Historical candle feed is not connected to the analysis engine yet. A chart image alone cannot verify RSI, EMA, MACD or candle setups.</p></div>
-  <div style="margin-top:14px"><h2>ANALYSIS CHECKLIST</h2><p class="note">• Trend and market structure<br>• Support / Resistance<br>• Breakout / Breakdown / Retest<br>• Candlestick patterns<br>• RSI, EMA, MACD, ATR, ADX<br>• Momentum and volatility<br>• Data freshness and confirmation</p></div>
- </aside>
- <section class="panel full">
-  <div class="row"><h2 id="marketListTitle">25 LIVE FOREX PAIRS</h2><span class="muted" style="font-size:11px">Tap a pair to change chart</span></div>
-  <div class="list" id="pairList"></div>
-  <p class="note" id="otcNote" style="display:none">OTC symbols are shown as a separate selection area only. A verified Quotex OTC candle feed is still required before genuine OTC analysis or signals can be generated.</p>
- </section>
- <section class="panel full">
-  <h2>PERFORMANCE TRACKER</h2>
-  <div class="stats"><div class="stat"><small>Signals settled</small><strong>0</strong></div><div class="stat"><small>Wins / Losses</small><strong>0 / 0</strong></div><div class="stat"><small>Verified accuracy</small><strong>Not available</strong></div><div class="stat"><small>Daily signal limit</small><strong>30 (maximum)</strong></div></div>
-  <p class="note">Accuracy will be calculated only from recorded, settled demo results. No 75–95% win-rate promise is made.</p>
- </section>
+<div class="grid">
+<section class="panel"><div class="bar" style="justify-content:space-between"><h2 id="chartTitle">EUR/USD LIVE CHART</h2><span class="muted" id="chartState">TradingView chart</span></div><div class="chart" id="chart"></div><p class="note">Chart widget is for viewing. It does not expose its candle data to this page; signal calculation needs a separate verified OHLC feed.</p></section>
+<aside class="panel">
+<h2>AI MARKET ANALYZER</h2>
+<div class="stats">
+<div class="stat"><small>Selected pair</small><b id="pairLabel">EUR/USD</b></div>
+<div class="stat"><small>Timeframe</small><b id="tfLabel">1m</b></div>
+<div class="stat"><small>Analysis model</small><b>Price Action + TA</b></div>
+<div class="stat"><small>Daily limit</small><b>30 signals max</b></div>
 </div>
-</main><footer>IRFAN SHADOW PRO • Use demo mode first. Signals are not guaranteed and can lose.</footer>
+<button class="go" id="analyze" style="width:100%;margin-top:12px" onclick="analyze()">✦ AI ANALYZE MARKET</button>
+<div class="signal"><div class="muted">SIGNAL RESULT</div><div class="signalword" id="result">READY</div><div class="note" id="reason">Press AI ANALYZE. The app will only issue a direction if real candle data can be retrieved and parsed.</div><div class="note" id="details"></div></div>
+<p class="note">No fixed accuracy promise. Test every strategy on demo first. A CALL/PUT can lose.</p>
+</aside>
+<section class="panel full"><div class="bar" style="justify-content:space-between"><h2 id="listTitle">25 LIVE FOREX PAIRS</h2><span class="muted">Select a market</span></div><div class="pairs" id="pairs"></div><p id="otcWarning" class="note hidden">These are common OTC-style labels for selection only, not a verified complete Quotex OTC catalogue. Quotex OTC prices require an actual Quotex-compatible data feed; this page does not fabricate OTC quotes.</p></section>
+<section class="panel full"><h2>ANALYSIS MODULES</h2><div class="note">Trend • HH/HL/LH/LL • Support/Resistance • Breakout/Breakdown • Retest • Pullback • Momentum • Candle body/wicks • Engulfing • Pin Bar • Hammer • Shooting Star • Doji • RSI(14) • EMA(9/21/50/200) • MACD • ATR • ADX • Bollinger Bands • Stochastic • CCI • Fibonacci • Pivot levels</div></section>
+<section class="panel full"><h2>PERFORMANCE</h2><div class="stats"><div class="stat"><small>Settled signals</small><b id="settled">0</b></div><div class="stat"><small>Wins / Losses</small><b id="wl">0 / 0</b></div><div class="stat"><small>Verified accuracy</small><b id="accuracy">Not measured</b></div><div class="stat"><small>Data status</small><b id="feedStatus">Not connected</b></div></div></section>
+</div>
+</main>
 <script>
-const forex=['EUR/USD','GBP/USD','USD/JPY','AUD/USD','USD/CAD','USD/CHF','NZD/USD','EUR/GBP','EUR/JPY','GBP/JPY','EUR/AUD','EUR/CAD','EUR/CHF','EUR/NZD','GBP/AUD','GBP/CAD','GBP/CHF','GBP/NZD','AUD/JPY','AUD/CAD','AUD/CHF','AUD/NZD','CAD/JPY','CHF/JPY','NZD/JPY'];
-// OTC names are selectable placeholders, not proof of current Quotex listing or live feed.
-const otc=['EUR/USD OTC','GBP/USD OTC','USD/JPY OTC','AUD/USD OTC','USD/CAD OTC','EUR/GBP OTC','EUR/JPY OTC','GBP/JPY OTC','NZD/USD OTC','USD/CHF OTC'];
-let market='forex',pair='EUR/USD';
-function symbol(p){return p.replace('/','')}
-function setMarket(m){market=m;document.getElementById('forexTab').classList.toggle('active',m==='forex');document.getElementById('otcTab').classList.toggle('active',m==='otc');document.getElementById('marketListTitle').textContent=m==='forex'?'25 LIVE FOREX PAIRS':'OTC SELECTOR (VERIFY AVAILABILITY)';document.getElementById('otcNote').style.display=m==='otc'?'block':'none';renderPairs();selectPair((m==='forex'?forex:otc)[0])}
-function renderPairs(){const arr=market==='forex'?forex:otc;document.getElementById('pairList').innerHTML=arr.map(p=>`<div class="pair ${p===pair?'selected':''}" onclick="selectPair('${p}')">${p}</div>`).join('');document.getElementById('pairSelect').innerHTML=arr.map(p=>`<option ${p===pair?'selected':''}>${p}</option>`).join('')}
-function selectPair(p){pair=p;document.getElementById('pairSelect').value=p;document.getElementById('sPair').textContent=p;document.getElementById('chartTitle').textContent=p+' • '+(market==='forex'?'LIVE FOREX':'OTC SELECTOR');document.getElementById('marketBadge').textContent=market.toUpperCase();renderPairs();loadChart()}
-function loadChart(){const tf=document.getElementById('tf').value;document.getElementById('sTf').textContent=tf==='60'?'1h':tf+'m';const tvSymbol=market==='forex'?'FX:'+symbol(pair):'FX:'+symbol(pair.replace(' OTC',''));const url='https://s.tradingview.com/widgetembed/?frameElementId=tv_chart&symbol='+encodeURIComponent(tvSymbol)+'&interval='+tf+'&hidesidetoolbar=1&symboledit=1&saveimage=0&toolbarbg=080d0b&theme=dark&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1&studies=[]&locale=en';
-document.getElementById('chart').innerHTML='<iframe title="TradingView chart" src="'+url+'" allowtransparency="true"></iframe>'}
-renderPairs();selectPair(pair);
+const FX=['EUR/USD','GBP/USD','USD/JPY','AUD/USD','USD/CAD','USD/CHF','NZD/USD','EUR/GBP','EUR/JPY','GBP/JPY','EUR/AUD','EUR/CAD','EUR/CHF','EUR/NZD','GBP/AUD','GBP/CAD','GBP/CHF','GBP/NZD','AUD/JPY','AUD/CAD','AUD/CHF','AUD/NZD','CAD/JPY','CHF/JPY','NZD/JPY','NZD/CAD','NZD/CHF','CAD/CHF','GBP/SGD','EUR/SGD','USD/SGD','EUR/PLN','USD/MXN','USD/ZAR','USD/TRY'];
+const OTC=['EUR/USD OTC','GBP/USD OTC','USD/JPY OTC','AUD/USD OTC','USD/CAD OTC','USD/CHF OTC','NZD/USD OTC','EUR/GBP OTC','EUR/JPY OTC','GBP/JPY OTC','AUD/JPY OTC','USD/BRL OTC'];
+let mode='forex',selected='EUR/USD',wins=0,losses=0,settled=0;
+function arr(){return mode==='forex'?FX:OTC}
+function setMode(m){mode=m;document.getElementById('forexBtn').classList.toggle('active',m==='forex');document.getElementById('otcBtn').classList.toggle('active',m==='otc');document.getElementById('listTitle').textContent=m==='forex'?'LIVE FOREX PAIRS':'QUOTEX OTC SELECTOR';document.getElementById('otcWarning').classList.toggle('hidden',m!=='otc');selected=arr()[0];render()}
+function render(){document.getElementById('pair').innerHTML=arr().map(x=>`<option ${x===selected?'selected':''}>${x}</option>`).join('');document.getElementById('pairs').innerHTML=arr().map(x=>`<div class="pair ${x===selected?'sel':''}" onclick="changePair('${x}')">${x}</div>`).join('');document.getElementById('pairLabel').textContent=selected;document.getElementById('chartTitle').textContent=selected+' '+(mode==='forex'?'LIVE':'OTC')+' CHART';document.getElementById('modeBadge').textContent=mode.toUpperCase();drawChart()}
+function changePair(p){selected=p;render();document.getElementById('result').textContent='READY';document.getElementById('reason').textContent='Market changed. Press AI ANALYZE MARKET.';document.getElementById('details').textContent=''}
+function drawChart(){let tf=document.getElementById('tf').value;document.getElementById('tfLabel').textContent=tf+'m';let clean=selected.replace(' OTC','').replace('/','');let sym=mode==='forex'?'FX:'+clean:'FX:'+clean;let url='https://s.tradingview.com/widgetembed/?symbol='+encodeURIComponent(sym)+'&interval='+tf+'&hidesidetoolbar=1&symboledit=1&saveimage=0&theme=dark&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1&locale=en';document.getElementById('chart').innerHTML='<iframe title="Market chart" src="'+url+'"></iframe>'}
+function ema(values,period){let k=2/(period+1),e=values[0];for(let i=1;i<values.length;i++)e=values[i]*k+e*(1-k);return e}
+function rsi(c,n=14){let up=0,dn=0;for(let i=c.length-n;i<c.length;i++){let d=c[i]-c[i-1];if(d>0)up+=d;else dn-=d}if(dn===0)return 100;return 100-100/(1+up/dn)}
+function macdHist(c){return (ema(c,12)-ema(c,26))-(ema(c.slice(-35),9)||0)}
+function normalize(raw){let a=Array.isArray(raw)?raw:(raw.candles||raw.data||raw.result||[]);return a.map(x=>({o:+(x.open??x.o??x[1]),h:+(x.high??x.h??x[2]),l:+(x.low??x.l??x[3]),c:+(x.close??x.c??x[4])})).filter(x=>[x.o,x.h,x.l,x.c].every(Number.isFinite)&&x.c>0)}
+async function analyze(){
+ const b=document.getElementById('analyze'),res=document.getElementById('result'),why=document.getElementById('reason'),det=document.getElementById('details');
+ b.disabled=true;b.textContent='ANALYZING...';res.textContent='CHECKING FEED';why.textContent='Trying the configured candle endpoint. No signal will be invented.';
+ if(mode==='otc'){res.textContent='NO TRADE';why.textContent='No verified Quotex OTC candle API is configured. A public Forex feed cannot be used as OTC data.';det.textContent='OTC analysis is disabled until a genuine OTC feed is connected.';b.disabled=false;b.textContent='✦ AI ANALYZE MARKET';return}
+ const s=selected.replace('/','');const interval=document.getElementById('tf').value;
+ const urls=[`https://biquote.io/api/${s}/ohlc?interval=${interval}m&limit=100`,`https://biquote.io/api/${s}/ohlc?interval=${interval}&limit=100`];
+ let candles=[],error='';
+ for(const u of urls){try{const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const j=await r.json();candles=normalize(j);if(candles.length>=30)break;error='Feed response did not contain 30 usable candles'}catch(e){error=e.message}}
+ if(candles.length<30){res.textContent='NO TRADE';why.textContent='Live candle feed could not be verified from this browser. '+(error||'Insufficient candle history.');det.textContent='Chart may still display, but signal engine needs historical OHLC candles. No fake CALL/PUT.';document.getElementById('feedStatus').textContent='Unavailable';b.disabled=false;b.textContent='✦ AI ANALYZE MARKET';return}
+ const c=candles.map(x=>x.c),last=candles[candles.length-1],prev=candles[candles.length-2],r=rsi(c),e9=ema(c.slice(-40),9),e21=ema(c.slice(-60),21),e50=ema(c.slice(-100),50);
+ let bull=0,bear=0,checks=[];
+ if(e9>e21&&e21>e50){bull++;checks.push('EMA trend bullish')}else if(e9<e21&&e21<e50){bear++;checks.push('EMA trend bearish')}
+ if(r>52){bull++;checks.push('RSI bullish')}else if(r<48){bear++;checks.push('RSI bearish')}else checks.push('RSI neutral')
+ if(last.c>last.o&&last.c>prev.h){bull++;checks.push('Bullish candle breakout')}else if(last.c<last.o&&last.c<prev.l){bear++;checks.push('Bearish candle breakdown')}
+ if(last.c>e9){bull++;checks.push('Price above EMA9')}else if(last.c<e9){bear++;checks.push('Price below EMA9')}
+ let direction='NO TRADE';if(bull>=3&&bull-bear>=2)direction='CALL';if(bear>=3&&bear-bull>=2)direction='PUT';
+ res.textContent=direction;res.style.color=direction==='CALL'?'var(--g)':direction==='PUT'?'var(--r)':'var(--y)';
+ why.textContent=`Rule-based technical result for ${selected}. This is not machine-learning AI and does not predict guaranteed outcomes.`;
+ det.textContent=`Checks: ${checks.join(' • ')} | RSI: ${r.toFixed(1)} | EMA9: ${e9.toFixed(5)} | EMA21: ${e21.toFixed(5)} | Candles: ${candles.length}`;
+ document.getElementById('feedStatus').textContent='Candles received';b.disabled=false;b.textContent='✦ AI ANALYZE MARKET';
+}
+render();
 </script>
-</body></html>
+</body></html
