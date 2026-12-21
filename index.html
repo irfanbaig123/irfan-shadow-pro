@@ -1,1 +1,86 @@
-
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IRFAN SHADOW PRO</title>
+<style>
+:root{--bg:#070b0a;--panel:#101916;--panel2:#14211b;--line:#26382e;--green:#20d887;--muted:#8da398;--red:#ff5d6c;--yellow:#f3c969}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#07100c,#080b0a 55%,#101a14);color:#e9f5ee;font:14px Arial,sans-serif}
+header{padding:18px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-weight:900;letter-spacing:1.4px;font-size:20px}.brand span{color:var(--green)}.sub{color:var(--muted);font-size:11px;margin-top:5px}
+.pill{border:1px solid #276b4c;color:var(--green);padding:7px 10px;border-radius:20px;font-size:11px}
+main{max-width:1200px;margin:auto;padding:14px;display:grid;gap:14px}
+.toolbar,.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+select,button{background:#0b130f;color:#e9f5ee;border:1px solid #355344;border-radius:9px;padding:11px;font-size:13px}
+button{cursor:pointer;font-weight:700}button.active,.primary{background:#0d6b43;border-color:#20d887}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.tab{flex:1;min-width:110px}
+.layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(270px,1fr);gap:14px}
+h2{font-size:14px;margin:0 0 12px;color:#d8eee1}.muted{color:var(--muted)}.chart{height:490px;border-radius:10px;overflow:hidden;background:#080d0b}
+iframe{width:100%;height:100%;border:0}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.stat{background:var(--panel2);padding:11px;border-radius:10px;border:1px solid var(--line)}.stat small{display:block;color:var(--muted);margin-bottom:7px}.stat strong{font-size:17px}
+.signal{border:1px solid var(--line);border-radius:12px;padding:14px;background:#0b130f;margin-top:12px}
+.signal strong{font-size:27px;letter-spacing:1px}.signal .waiting{color:var(--yellow)}
+.list{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;max-height:240px;overflow:auto}
+.pair{padding:9px;border:1px solid var(--line);border-radius:8px;background:#0b130f;text-align:center;font-size:12px;cursor:pointer}
+.pair.selected{border-color:var(--green);color:var(--green);background:#10251a}
+.note{font-size:12px;line-height:1.55;color:var(--muted)}.full{grid-column:1/-1}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+footer{padding:10px 16px 25px;text-align:center;color:var(--muted);font-size:11px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.chart{height:390px}.list{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">IRFAN <span>SHADOW PRO</span></div><div class="sub">PRICE ACTION • TECHNICAL ANALYSIS • FOREX</div></div><div class="pill">DASHBOARD UI • DATA CHECK REQUIRED</div></header>
+<main>
+<section class="toolbar">
+ <div class="tabs" style="flex:1">
+  <button class="tab active" id="forexTab" onclick="setMarket('forex')">LIVE FOREX</button>
+  <button class="tab" id="otcTab" onclick="setMarket('otc')">QUOTEX OTC</button>
+ </div>
+ <select id="pairSelect" onchange="selectPair(this.value)"></select>
+ <select id="tf" onchange="loadChart()"><option value="1">1 Minute</option><option value="5">5 Minutes</option><option value="15">15 Minutes</option><option value="30">30 Minutes</option><option value="60">1 Hour</option></select>
+</section>
+<div class="layout">
+ <section class="panel">
+  <div class="row"><h2 id="chartTitle">EUR/USD • LIVE CHART</h2><span class="pill" id="marketBadge">FOREX</span></div>
+  <div class="chart" id="chart"></div>
+  <p class="note">Chart is supplied by TradingView. Quotex OTC chart availability depends on a matching supported symbol; this panel does not claim to reproduce Quotex's proprietary OTC feed.</p>
+ </section>
+ <aside class="panel">
+  <h2>MARKET ANALYSIS</h2>
+  <div class="stats">
+   <div class="stat"><small>Selected market</small><strong id="sPair">EUR/USD</strong></div>
+   <div class="stat"><small>Timeframe</small><strong id="sTf">1m</strong></div>
+   <div class="stat"><small>Price action</small><strong>Pending</strong></div>
+   <div class="stat"><small>Technical tools</small><strong>25+</strong></div>
+  </div>
+  <div class="signal"><div class="row"><h2 style="margin:0">SIGNAL</h2><span class="pill">NO FAKE SIGNALS</span></div><p class="waiting"><strong id="signalText">NO TRADE</strong></p><p class="note" id="signalReason">Historical candle feed is not connected to the analysis engine yet. A chart image alone cannot verify RSI, EMA, MACD or candle setups.</p></div>
+  <div style="margin-top:14px"><h2>ANALYSIS CHECKLIST</h2><p class="note">• Trend and market structure<br>• Support / Resistance<br>• Breakout / Breakdown / Retest<br>• Candlestick patterns<br>• RSI, EMA, MACD, ATR, ADX<br>• Momentum and volatility<br>• Data freshness and confirmation</p></div>
+ </aside>
+ <section class="panel full">
+  <div class="row"><h2 id="marketListTitle">25 LIVE FOREX PAIRS</h2><span class="muted" style="font-size:11px">Tap a pair to change chart</span></div>
+  <div class="list" id="pairList"></div>
+  <p class="note" id="otcNote" style="display:none">OTC symbols are shown as a separate selection area only. A verified Quotex OTC candle feed is still required before genuine OTC analysis or signals can be generated.</p>
+ </section>
+ <section class="panel full">
+  <h2>PERFORMANCE TRACKER</h2>
+  <div class="stats"><div class="stat"><small>Signals settled</small><strong>0</strong></div><div class="stat"><small>Wins / Losses</small><strong>0 / 0</strong></div><div class="stat"><small>Verified accuracy</small><strong>Not available</strong></div><div class="stat"><small>Daily signal limit</small><strong>30 (maximum)</strong></div></div>
+  <p class="note">Accuracy will be calculated only from recorded, settled demo results. No 75–95% win-rate promise is made.</p>
+ </section>
+</div>
+</main><footer>IRFAN SHADOW PRO • Use demo mode first. Signals are not guaranteed and can lose.</footer>
+<script>
+const forex=['EUR/USD','GBP/USD','USD/JPY','AUD/USD','USD/CAD','USD/CHF','NZD/USD','EUR/GBP','EUR/JPY','GBP/JPY','EUR/AUD','EUR/CAD','EUR/CHF','EUR/NZD','GBP/AUD','GBP/CAD','GBP/CHF','GBP/NZD','AUD/JPY','AUD/CAD','AUD/CHF','AUD/NZD','CAD/JPY','CHF/JPY','NZD/JPY'];
+// OTC names are selectable placeholders, not proof of current Quotex listing or live feed.
+const otc=['EUR/USD OTC','GBP/USD OTC','USD/JPY OTC','AUD/USD OTC','USD/CAD OTC','EUR/GBP OTC','EUR/JPY OTC','GBP/JPY OTC','NZD/USD OTC','USD/CHF OTC'];
+let market='forex',pair='EUR/USD';
+function symbol(p){return p.replace('/','')}
+function setMarket(m){market=m;document.getElementById('forexTab').classList.toggle('active',m==='forex');document.getElementById('otcTab').classList.toggle('active',m==='otc');document.getElementById('marketListTitle').textContent=m==='forex'?'25 LIVE FOREX PAIRS':'OTC SELECTOR (VERIFY AVAILABILITY)';document.getElementById('otcNote').style.display=m==='otc'?'block':'none';renderPairs();selectPair((m==='forex'?forex:otc)[0])}
+function renderPairs(){const arr=market==='forex'?forex:otc;document.getElementById('pairList').innerHTML=arr.map(p=>`<div class="pair ${p===pair?'selected':''}" onclick="selectPair('${p}')">${p}</div>`).join('');document.getElementById('pairSelect').innerHTML=arr.map(p=>`<option ${p===pair?'selected':''}>${p}</option>`).join('')}
+function selectPair(p){pair=p;document.getElementById('pairSelect').value=p;document.getElementById('sPair').textContent=p;document.getElementById('chartTitle').textContent=p+' • '+(market==='forex'?'LIVE FOREX':'OTC SELECTOR');document.getElementById('marketBadge').textContent=market.toUpperCase();renderPairs();loadChart()}
+function loadChart(){const tf=document.getElementById('tf').value;document.getElementById('sTf').textContent=tf==='60'?'1h':tf+'m';const tvSymbol=market==='forex'?'FX:'+symbol(pair):'FX:'+symbol(pair.replace(' OTC',''));const url='https://s.tradingview.com/widgetembed/?frameElementId=tv_chart&symbol='+encodeURIComponent(tvSymbol)+'&interval='+tf+'&hidesidetoolbar=1&symboledit=1&saveimage=0&toolbarbg=080d0b&theme=dark&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1&studies=[]&locale=en';
+document.getElementById('chart').innerHTML='<iframe title="TradingView chart" src="'+url+'" allowtransparency="true"></iframe>'}
+renderPairs();selectPair(pair);
+</script>
+</body></html>
