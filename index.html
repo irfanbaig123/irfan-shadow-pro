@@ -3,176 +3,104 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>IRFAN SHADOW PRO</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>313 KING AI PRO</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#05090d;color:#fff;font-family:Arial,sans-serif;padding:12px}
-.wrap{max-width:850px;margin:auto}
-header,.card{background:#101a1e;border:1px solid #20c878;border-radius:14px;padding:16px;margin:13px 0;box-shadow:0 0 12px #063c25}
-header{text-align:center}
-h1{color:#25ed83;margin:5px;font-size:25px}
-h2,h3{color:#25ed83}
-.small{font-size:12px;color:#a9bdb2;line-height:1.6}
-input,select{width:100%;padding:13px;margin:7px 0;background:#07110e;color:white;border:1px solid #20a965;border-radius:8px}
-button{width:100%;padding:16px;background:linear-gradient(90deg,#087b40,#25ed83);color:#001b0c;border:0;border-radius:10px;font-weight:bold;font-size:17px}
-#app{display:none}
-.chart{width:100%;height:360px}
-iframe{width:100%;height:360px;border:0;border-radius:8px}
-.step{background:#091711;border:1px solid #245b3d;border-radius:9px;padding:13px;margin:9px 0;font-size:14px;line-height:1.5}
-.result{background:#07140d;border:1px solid #25ed83;border-radius:12px;text-align:center;padding:20px;margin-top:14px}
-#result{font-size:25px;color:#ffd45c;font-weight:bold;margin:12px}
-.footer{text-align:center;color:#91a49a;font-size:11px;padding:15px}
+body{margin:0;background:#080d18;color:white;font-family:Arial;padding:16px}
+.main{max-width:500px;margin:auto}
+h1{text-align:center;color:#00e6a0}
+.card{background:#131e30;padding:17px;border-radius:14px;margin:14px 0;border:1px solid #263850}
+select,button{width:100%;padding:14px;margin-top:10px;border:0;border-radius:9px;font-size:16px}
+select{background:#25344b;color:white}
+button{background:#00d99a;color:#07131a;font-weight:bold}
+.price{font-size:25px;color:#00e6a0;text-align:center}
+.signal{text-align:center;font-size:27px;font-weight:bold;padding:15px}
+.small{color:#aab8ca;font-size:13px;text-align:center}
 </style>
 </head>
 <body>
-<div class="wrap">
-
-<div id="login" class="card" style="margin-top:65px;text-align:center">
-<h1>👑 IRFAN SHADOW PRO</h1>
-<h3>PRIVATE LOGIN</h3>
-<input id="password" type="password" placeholder="Enter Password">
-<button onclick="login()">LOGIN</button>
-<p id="error" style="color:#ff7777"></p>
-</div>
-
-<div id="app">
-<header>
-<h1>👑 IRFAN SHADOW PRO</h1>
-<div class="small">AI MARKET ANALYSIS SYSTEM</div>
-<div class="small">PRICE ACTION • TECHNICAL • ICT / SMC</div>
-</header>
+<div class="main">
+<h1>👑 313 KING AI PRO</h1>
+<p class="small">LIVE FOREX MARKET ANALYSIS</p>
 
 <div class="card">
-<h3>MARKET SELECTOR</h3>
-<label>Broker</label>
-<select id="broker">
-<option>Quotex</option>
-<option>Pocket Option</option>
-<option>IQ Option</option>
+<h3>SELECT MARKET</h3>
+<select id="market">
+<option>EUR/USD</option>
+<option>GBP/USD</option>
+<option>USD/JPY</option>
+<option>USD/CHF</option>
+<option>AUD/USD</option>
+<option>USD/CAD</option>
+<option>XAU/USD</option>
 </select>
-<label>Market</label>
-<select id="market" onchange="changeChart()">
-<option value="FX:EURUSD">EUR/USD LIVE</option>
-<option value="FX:GBPUSD">GBP/USD LIVE</option>
-<option value="FX:USDJPY">USD/JPY LIVE</option>
-<option value="OANDA:XAUUSD">GOLD LIVE</option>
-<option value="BINANCE:BTCUSDT">BTC/USD LIVE</option>
-</select>
-<label>Timeframe</label>
-<select id="timeframe">
-<option>30 Seconds</option>
-<option>1 Minute</option>
-<option>2 Minutes</option>
-<option>3 Minutes</option>
-<option>5 Minutes</option>
-<option>15 Minutes</option>
-<option>30 Minutes</option>
-</select>
+<button onclick="analyze()">START MARKET ANALYSIS</button>
 </div>
 
 <div class="card">
-<h3>LIVE MARKET CHART</h3>
-<div class="chart">
-<iframe id="chart" src="https://www.tradingview.com/widgetembed/?symbol=FX%3AEURUSD&interval=1&theme=dark&style=1&hide_top_toolbar=1"></iframe>
-</div>
-<p class="small">TradingView chart. Quotex OTC feed is not connected.</p>
+<h3>LIVE MARKET PRICE</h3>
+<div class="price" id="price">--</div>
+<p class="small" id="time">Waiting for data</p>
 </div>
 
 <div class="card">
-<h2 style="text-align:center">⚡ AI SIGNAL CENTER</h2>
-<p class="small" style="text-align:center">Market analysis and signal status</p>
-<button id="analyze" onclick="analyze()">⚡ ANALYZE & GET SIGNAL</button>
-
-<div class="step"><b>1. MARKET ANALYSIS</b><br><span id="s1">Waiting...</span></div>
-<div class="step"><b>2. PRICE ACTION CONFIRMATION</b><br><span id="s2">Waiting...</span></div>
-<div class="step"><b>3. RISK MANAGEMENT</b><br><span id="s3">Waiting...</span></div>
-<div class="step"><b>4. FINAL SIGNAL</b><br><span id="s4">Waiting...</span></div>
-
-<div class="result">
-<div class="small">AI SIGNAL RESULT</div>
-<div id="result">WAITING</div>
-<div id="detail" class="small">Press analysis button to start.</div>
-</div>
+<h3>AI MARKET SIGNAL</h3>
+<div class="signal" id="signal">NO DATA</div>
+<p class="small" id="reason">Start analysis to check market conditions.</p>
 </div>
 
 <div class="card">
-<h3>PRICE ACTION</h3>
-<p class="small">Market Structure: HH / HL / LH / LL</p>
-<p class="small">BOS / CHoCH</p>
-<p class="small">Support / Resistance</p>
-<p class="small">Breakout / Retest</p>
-<p class="small">Liquidity Sweep</p>
+<h3>MARKET CANDLES</h3>
+<div id="candles">No market data yet.</div>
 </div>
-
-<div class="card">
-<h3>TECHNICAL ANALYSIS</h3>
-<p class="small">RSI 14 • EMA 20 / 50 / 200</p>
-<p class="small">MACD • ATR • Momentum</p>
-</div>
-
-<div class="card">
-<h3>ICT / SMC ANALYSIS</h3>
-<p class="small">Order Block • Fair Value Gap</p>
-<p class="small">BSL / SSL Liquidity</p>
-<p class="small">Displacement • Premium / Discount</p>
-</div>
-
-<div class="card">
-<h3>RISK MANAGEMENT</h3>
-<p class="small">Suggested learning risk: 1%</p>
-<p class="small">Demo testing recommended.</p>
-<p class="small">Never risk money you cannot afford to lose.</p>
-</div>
-
-<button onclick="logout()">LOGOUT</button>
-</div>
-
-<div class="footer">
-Educational demo only. No verified AI engine or official Quotex OTC data feed is connected. No guaranteed accuracy.
-</div>
+<p class="small">Educational analysis only. No guaranteed accuracy or profit. Test on demo first.</p>
 </div>
 
 <script>
-function login(){
-if(document.getElementById("password").value==="618939"){
-document.getElementById("login").style.display="none";
-document.getElementById("app").style.display="block";
-}else{
-document.getElementById("error").textContent="Incorrect password";
-}
-}
-function logout(){
-document.getElementById("app").style.display="none";
-document.getElementById("login").style.display="block";
-document.getElementById("password").value="";
-}
-function changeChart(){
-let symbol=document.getElementById("market").value;
-document.getElementById("chart").src=
-"https://www.tradingview.com/widgetembed/?symbol="+encodeURIComponent(symbol)+"&interval=1&theme=dark&style=1&hide_top_toolbar=1";
-}
-function analyze(){
-let b=document.getElementById("analyze");
-b.disabled=true;
-b.textContent="ANALYZING...";
-document.getElementById("result").textContent="ANALYZING";
-let steps=[
-["s1","Chart visible; verified market feed unavailable."],
-["s2","Price action confirmation unavailable."],
-["s3","Risk check: no trade without verified data."],
-["s4","No verified signal generated."]
-];
-steps.forEach((v,i)=>{
-document.getElementById(v[0]).textContent="Checking...";
-setTimeout(()=>{document.getElementById(v[0]).textContent=v[1]},(i+1)*700);
-});
-setTimeout(()=>{
-document.getElementById("result").textContent="NO TRADE";
-document.getElementById("detail").textContent="Verified live data and analysis engine required.";
-b.disabled=false;
-b.textContent="⚡ ANALYZE & GET SIGNAL";
-},3200);
+const WORKER="https://empty-paper-e59d.ib8933227.workers.dev";
+
+async function analyze(){
+ const market=document.getElementById("market").value;
+ const signal=document.getElementById("signal");
+ signal.textContent="ANALYZING...";
+ document.getElementById("reason").textContent="Fetching live market data...";
+ try{
+  const response=await fetch(WORKER+"?symbol="+encodeURIComponent(market));
+  const data=await response.json();
+  if(!response.ok || !data.values || data.values.length<20){
+   throw new Error(data.message || data.error || "Market data unavailable");
+  }
+  const candles=data.values;
+  const latest=candles[0];
+  const previous=candles[1];
+  const closes=candles.slice(0,20).map(x=>Number(x.close));
+  const avg=closes.reduce((a,b)=>a+b,0)/closes.length;
+  const current=Number(latest.close);
+  const old=Number(previous.close);
+  document.getElementById("price").textContent=current;
+  document.getElementById("time").textContent="Last candle: "+latest.datetime;
+
+  let direction="NO CLEAR SETUP";
+  let reason="Trend confirmation is not strong enough.";
+
+  if(current>avg && current>old && Number(latest.close)>Number(latest.open)){
+   direction="CALL";
+   reason="Price above average with bullish candle. Demo verification required.";
+  }else if(current<avg && current<old && Number(latest.close)<Number(latest.open)){
+   direction="PUT";
+   reason="Price below average with bearish candle. Demo verification required.";
+  }
+  signal.textContent=direction;
+  signal.style.color=direction==="CALL"?"#00e6a0":direction==="PUT"?"#ff6262":"white";
+  document.getElementById("reason").textContent=reason;
+  document.getElementById("candles").innerHTML=candles.slice(0,8).map(c=>
+   `<p>${c.datetime} | O: ${c.open} | H: ${c.high} | L: ${c.low} | C: ${c.close}</p>`
+  ).join("");
+ }catch(e){
+  signal.textContent="DATA ERROR";
+  document.getElementById("reason").textContent=e.message;
+ }
 }
 </script>
 </body>
