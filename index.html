@@ -3,51 +3,54 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>IRFAN SHADOW PRO</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#070b12;color:white;font-family:Arial,sans-serif}
-header{text-align:center;padding:22px;background:#101927;border-bottom:2px solid #00e6a0}
-h1{color:#00e6a0;margin:0;font-size:25px}
-.sub{color:#9eafc2;font-size:12px;margin-top:7px}
-.panel{background:#111b29;border:1px solid #26384a;border-radius:13px;padding:16px;margin:14px}
-input,select,button{width:100%;padding:14px;margin:8px 0;border-radius:8px;border:1px solid #34485c;background:#09121d;color:white;font-size:15px}
-button{background:#00c98b;color:#00150e;font-weight:bold;border:0}
-button:active{opacity:.7}
+body{margin:0;background:#070b12;color:#fff;font-family:Arial,sans-serif}
+header{padding:22px 10px;text-align:center;background:#101b2a;border-bottom:2px solid #00e6a0}
+h1{margin:0;color:#00e6a0;font-size:25px;letter-spacing:1px}
+header p{font-size:11px;color:#9aafc1}
+.panel{background:#111c2b;border:1px solid #293c50;border-radius:13px;padding:15px;margin:13px}
+h3{color:#00e6a0;margin:4px 0 12px}
+input,select,button{width:100%;padding:14px;margin:7px 0;border-radius:8px;border:1px solid #34485c;background:#08121f;color:white;font-size:15px}
+button{background:#00d69a;color:#00140d;font-weight:bold;border:0}
+button:disabled{opacity:.5}
 #app{display:none}
-#chart{height:420px;width:100%}
-.result{text-align:center;padding:20px;background:#08131d;border-radius:10px;margin-top:12px}
-#signal{font-size:25px;font-weight:bold;color:#ffc857}
-.small{color:#9eafc2;font-size:12px}
+#chart{height:390px;width:100%}
+.result{padding:20px;background:#08121d;text-align:center;border-radius:10px;margin-top:12px}
+#signal{font-size:27px;font-weight:bold;color:#ffc857}
+.small{font-size:12px;color:#a6b7c8;line-height:1.6}
+.stat{display:flex;justify-content:space-between;border-bottom:1px solid #26384b;padding:9px 0;font-size:13px}
+.good{color:#00e6a0}.bad{color:#ff7272}
 </style>
 </head>
 <body>
 <header>
 <h1>IRFAN SHADOW PRO</h1>
-<div class="sub">LIVE FOREX • MARKET ANALYSIS • PRO</div>
+<p>LIVE FOREX • AI-STYLE TECHNICAL ANALYSIS</p>
 </header>
 
 <div class="panel" id="login">
 <h3>SECURE LOGIN</h3>
-<input id="password" type="password" placeholder="Enter Password">
+<input id="pass" type="password" placeholder="Enter password">
 <button onclick="login()">LOGIN</button>
-<p class="small" id="loginmsg"></p>
+<p id="msg" class="small"></p>
 </div>
 
 <div id="app">
 <div class="panel">
-<h3>MARKET SELECT</h3>
+<h3>MARKET CONTROL</h3>
 <select id="market" onchange="loadChart()">
-<option value="FX:EURUSD">EUR/USD</option>
-<option value="FX:GBPUSD">GBP/USD</option>
-<option value="FX:USDJPY">USD/JPY</option>
-<option value="FX:USDCHF">USD/CHF</option>
-<option value="FX:AUDUSD">AUD/USD</option>
-<option value="FX:USDCAD">USD/CAD</option>
+<option value="OANDA:EURUSD">EUR/USD</option>
+<option value="OANDA:GBPUSD">GBP/USD</option>
+<option value="OANDA:USDJPY">USD/JPY</option>
+<option value="OANDA:USDCHF">USD/CHF</option>
+<option value="OANDA:AUDUSD">AUD/USD</option>
+<option value="OANDA:USDCAD">USD/CAD</option>
 <option value="OANDA:XAUUSD">GOLD XAU/USD</option>
 </select>
-<select id="timeframe" onchange="loadChart()">
+<select id="tf" onchange="loadChart()">
 <option value="1">1 Minute</option>
 <option value="5">5 Minutes</option>
 <option value="15">15 Minutes</option>
@@ -58,73 +61,82 @@ button:active{opacity:.7}
 </div>
 
 <div class="panel">
-<h3>LIVE MARKET CHART</h3>
+<h3>LIVE TRADING CHART</h3>
 <div id="chart"></div>
+<p class="small">Chart provided by TradingView. Quotes may differ from your broker.</p>
 </div>
 
 <div class="panel">
-<h3>AI SIGNAL CENTER</h3>
-<p class="small">Price Action • Candlestick • Support & Resistance • Trend Analysis</p>
-<button onclick="analyze()">ANALYZE & GET SIGNAL</button>
+<h3>AI ANALYSIS CENTER</h3>
+<div class="stat"><span>Market</span><b id="mname">EUR/USD</b></div>
+<div class="stat"><span>Timeframe</span><b id="tname">1 Minute</b></div>
+<div class="stat"><span>Data status</span><b class="bad">API NOT CONNECTED</b></div>
+<button onclick="analyze()">ANALYZE MARKET</button>
 <div class="result">
 <div id="signal">READY</div>
-<p id="details" class="small">Live data analysis is not connected yet.</p>
+<p id="reason" class="small">Connect live price data to generate a genuine market signal.</p>
 </div>
 </div>
 
 <div class="panel">
 <h3>ANALYSIS MODULES</h3>
-<p>✓ Price Action</p>
-<p>✓ Candlestick Patterns</p>
-<p>✓ Support & Resistance</p>
-<p>✓ Breakout / Breakdown</p>
-<p>✓ RSI / EMA / MACD</p>
-<p>✓ Liquidity Sweep / CHoCH</p>
-<p class="small">Analysis modules are displayed; real automated analysis requires a connected market-data feed and signal engine.</p>
+<div class="stat"><span>Price Action</span><b>READY</b></div>
+<div class="stat"><span>Candlestick Patterns</span><b>READY</b></div>
+<div class="stat"><span>Support / Resistance</span><b>READY</b></div>
+<div class="stat"><span>RSI / EMA / MACD</span><b>READY</b></div>
+<div class="stat"><span>Liquidity / CHoCH</span><b>READY</b></div>
+<div class="stat"><span>Risk Management</span><b>READY</b></div>
+<p class="small">These are analysis modules in the interface, not completed live-data calculations.</p>
 <button onclick="logout()">LOGOUT</button>
 </div>
 </div>
 
 <script>
 function login(){
- if(document.getElementById('password').value==='618939'){
+ if(document.getElementById('pass').value==='618939'){
  document.getElementById('login').style.display='none';
  document.getElementById('app').style.display='block';
  loadChart();
  }else{
- document.getElementById('loginmsg').innerText='Wrong Password';
+ document.getElementById('msg').innerText='Incorrect password';
  }
 }
 function logout(){
  document.getElementById('app').style.display='none';
  document.getElementById('login').style.display='block';
- document.getElementById('password').value='';
+ document.getElementById('pass').value='';
 }
 function loadChart(){
- const market=document.getElementById('market').value;
- const tf=document.getElementById('timeframe').value;
- document.getElementById('chart').innerHTML='';
- const s=document.createElement('script');
+ let m=document.getElementById('market').value;
+ let t=document.getElementById('tf').value;
+ document.getElementById('mname').innerText=m.split(':')[1];
+ document.getElementById('tname').innerText=t+' minute(s)';
+ let chart=document.getElementById('chart');
+ chart.innerHTML='';
+ let box=document.createElement('div');
+ box.className='tradingview-widget-container';
+ box.style.height='100%';
+ let inner=document.createElement('div');
+ inner.className='tradingview-widget-container__widget';
+ inner.style.height='100%';
+ box.appendChild(inner);
+ let s=document.createElement('script');
  s.src='https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';
  s.async=true;
  s.innerHTML=JSON.stringify({
-  autosize:true,
-  symbol:market,
-  interval:tf,
-  timezone:'Asia/Karachi',
-  theme:'dark',
-  style:'1',
-  locale:'en',
-  allow_symbol_change:false,
-  calendar:false,
-  support_host:'https://www.tradingview.com'
+ autosize:true,symbol:m,interval:t,timezone:'Asia/Karachi',
+ theme:'dark',style:'1',locale:'en',
+ allow_symbol_change:false,calendar:false,
+ support_host:'https://www.tradingview.com'
  });
- document.getElementById('chart').appendChild(s);
+ box.appendChild(s);
+ chart.appendChild(box);
 }
 function analyze(){
- document.getElementById('signal').innerText='DATA NOT CONNECTED';
+ document.getElementById('signal').innerText='NO VERIFIED SIGNAL';
  document.getElementById('signal').style.color='#ffc857';
- document.getElementById('details').innerText='Real market-data API and analysis engine must be connected before genuine CALL or PUT signals can be generated. No fake signal.';
+ document.getElementById('reason').innerText=
+ 'Live price API and analysis engine are not connected. No CALL or PUT has been invented. Use demo trading until data is connected.';
 }
 </script>
 </body>
