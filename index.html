@@ -4,73 +4,135 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>IRFAN SHADOW PRO</title>
 <style>
-:root{--bg:#070b09;--p:#101a15;--p2:#14231b;--line:#294235;--g:#21d889;--mut:#94a99d;--r:#ff6573;--y:#f3ca69}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#eef8f1;font:14px Arial,sans-serif}header{padding:16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.logo{font-weight:900;font-size:21px;letter-spacing:1px}.logo span{color:var(--g)}.muted,.note{color:var(--mut)}main{max-width:1250px;margin:auto;padding:14px;display:grid;gap:13px}.panel{background:var(--p);border:1px solid var(--line);border-radius:13px;padding:14px}.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}button,select{background:#0a120e;color:#eff8f2;border:1px solid #3a5a47;border-radius:8px;padding:11px}button{cursor:pointer;font-weight:bold}.active,.go{background:#0d7047;border-color:var(--g)}button:disabled{opacity:.5;cursor:wait}.grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(270px,1fr);gap:13px}.chart{height:470px;background:#080d0a;border-radius:9px;overflow:hidden}.chart iframe{width:100%;height:100%;border:0}h2{font-size:14px;margin:0 0 12px}.badge{border:1px solid #276e4b;color:var(--g);border-radius:20px;padding:6px 9px;font-size:11px}.pairs{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.pair{font-size:12px;text-align:center;padding:9px;background:#0b130f;border:1px solid var(--line);border-radius:7px;cursor:pointer}.pair.sel{border-color:var(--g);color:var(--g)}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.stat{background:var(--p2);padding:10px;border-radius:8px}.stat small{display:block;color:var(--mut);margin-bottom:6px}.stat b{font-size:16px}.signal{background:#0a120e;border:1px solid var(--line);border-radius:10px;padding:13px;margin-top:10px}.signalword{font-size:26px;font-weight:900;color:var(--y);margin:10px 0}.note{font-size:12px;line-height:1.5}.full{grid-column:1/-1}.hidden{display:none}@media(max-width:800px){.grid{grid-template-columns:1fr}.chart{height:380px}.pairs{grid-template-columns:repeat(3,1fr)}}
+:root{--bg:#071018;--panel:#101d29;--line:#203545;--txt:#e8f2f8;--muted:#9db0bd;--green:#18d69a;--red:#ff6377;--gold:#f5c451}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#071018,#0b1722);color:var(--txt);font:15px Arial,sans-serif}
+header{padding:18px 16px;border-bottom:1px solid var(--line);background:#0a1520;position:sticky;top:0;z-index:2}
+h1{margin:0;color:var(--green);font-size:22px;letter-spacing:1px}header small{color:var(--muted)}
+main{max-width:1000px;margin:auto;padding:14px;display:grid;gap:13px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:14px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}
+select,button{width:100%;padding:12px;border-radius:9px;border:1px solid #365064;background:#091621;color:var(--txt);font-size:15px}
+button{background:var(--green);color:#032219;font-weight:bold;border:0;cursor:pointer}
+button.secondary{background:#213646;color:var(--txt);border:1px solid #365064}
+#status{font-size:13px;color:var(--gold);margin-top:10px;line-height:1.5}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.metric{background:#0a1620;padding:10px;border-radius:9px;border:1px solid var(--line);min-width:0}
+.metric small{display:block;color:var(--muted);font-size:11px}.metric b{display:block;margin-top:5px;font-size:15px;overflow-wrap:anywhere}
+#chart{width:100%;height:260px;display:block;background:#09141e;border-radius:9px}
+.signal{text-align:center;padding:20px 10px}.signal strong{font-size:28px;display:block;margin:7px}
+.call{color:var(--green)}.put{color:var(--red)}.wait{color:var(--gold)}
+ul{padding-left:20px;margin:8px 0;color:#cbd8e0;line-height:1.7}
+.note{font-size:12px;color:var(--muted);line-height:1.55}
+@media(max-width:520px){.metrics{grid-template-columns:1fr 1fr}.controls{grid-template-columns:1fr 1fr}#chart{height:220px}}
 </style>
 </head>
 <body>
-<header><div><div class="logo">IRFAN <span>SHADOW PRO</span></div><div class="muted" style="font-size:11px;margin-top:4px">PRICE ACTION • TECHNICAL ANALYSIS • SIGNAL LAB</div></div><span class="badge">SINGLE-FILE DASHBOARD</span></header>
+<header><h1>IRFAN SHADOW PRO</h1><small>REAL FOREX DATA • PRICE ACTION + TECHNICAL ANALYSIS</small></header>
 <main>
-<section class="panel bar">
-<button id="forexBtn" class="active" onclick="setMode('forex')">LIVE FOREX</button>
-<button id="otcBtn" onclick="setMode('otc')">QUOTEX OTC</button>
-<select id="pair" onchange="changePair(this.value)"></select>
-<select id="tf" onchange="drawChart()"><option value="1">1 Minute</option><option value="2">2 Minutes</option><option value="3">3 Minutes</option><option value="5">5 Minutes</option><option value="15">15 Minutes</option><option value="30">30 Minutes</option></select>
-<span class="badge" id="modeBadge">FOREX</span>
+<section class="panel">
+ <div class="controls">
+  <div><label>MARKET</label><select id="symbol"><option>EURUSD</option><option>GBPUSD</option><option>USDJPY</option><option>USDCHF</option><option>AUDUSD</option><option>USDCAD</option><option>NZDUSD</option><option>EURJPY</option><option>GBPJPY</option><option>EURGBP</option><option>XAUUSD</option></select></div>
+  <div><label>TIMEFRAME</label><select id="tf"><option value="1m">1 Minute</option><option value="5m">5 Minutes</option><option value="15m">15 Minutes</option><option value="30m">30 Minutes</option></select></div>
+ </div>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:11px">
+  <button id="analyze">ANALYZE REAL MARKET</button><button class="secondary" id="refresh">REFRESH DATA</button>
+ </div>
+ <div id="status">Connecting to market data…</div>
 </section>
-<div class="grid">
-<section class="panel"><div class="bar" style="justify-content:space-between"><h2 id="chartTitle">EUR/USD LIVE CHART</h2><span class="muted" id="chartState">TradingView chart</span></div><div class="chart" id="chart"></div><p class="note">Chart widget is for viewing. It does not expose its candle data to this page; signal calculation needs a separate verified OHLC feed.</p></section>
-<aside class="panel">
-<h2>AI MARKET ANALYZER</h2>
-<div class="stats">
-<div class="stat"><small>Selected pair</small><b id="pairLabel">EUR/USD</b></div>
-<div class="stat"><small>Timeframe</small><b id="tfLabel">1m</b></div>
-<div class="stat"><small>Analysis model</small><b>Price Action + TA</b></div>
-<div class="stat"><small>Daily limit</small><b>30 signals max</b></div>
-</div>
-<button class="go" id="analyze" style="width:100%;margin-top:12px" onclick="analyze()">✦ AI ANALYZE MARKET</button>
-<div class="signal"><div class="muted">SIGNAL RESULT</div><div class="signalword" id="result">READY</div><div class="note" id="reason">Press AI ANALYZE. The app will only issue a direction if real candle data can be retrieved and parsed.</div><div class="note" id="details"></div></div>
-<p class="note">No fixed accuracy promise. Test every strategy on demo first. A CALL/PUT can lose.</p>
-</aside>
-<section class="panel full"><div class="bar" style="justify-content:space-between"><h2 id="listTitle">25 LIVE FOREX PAIRS</h2><span class="muted">Select a market</span></div><div class="pairs" id="pairs"></div><p id="otcWarning" class="note hidden">These are common OTC-style labels for selection only, not a verified complete Quotex OTC catalogue. Quotex OTC prices require an actual Quotex-compatible data feed; this page does not fabricate OTC quotes.</p></section>
-<section class="panel full"><h2>ANALYSIS MODULES</h2><div class="note">Trend • HH/HL/LH/LL • Support/Resistance • Breakout/Breakdown • Retest • Pullback • Momentum • Candle body/wicks • Engulfing • Pin Bar • Hammer • Shooting Star • Doji • RSI(14) • EMA(9/21/50/200) • MACD • ATR • ADX • Bollinger Bands • Stochastic • CCI • Fibonacci • Pivot levels</div></section>
-<section class="panel full"><h2>PERFORMANCE</h2><div class="stats"><div class="stat"><small>Settled signals</small><b id="settled">0</b></div><div class="stat"><small>Wins / Losses</small><b id="wl">0 / 0</b></div><div class="stat"><small>Verified accuracy</small><b id="accuracy">Not measured</b></div><div class="stat"><small>Data status</small><b id="feedStatus">Not connected</b></div></div></section>
-</div>
+<section class="panel">
+ <div class="metrics">
+  <div class="metric"><small>LAST PRICE</small><b id="price">—</b></div>
+  <div class="metric"><small>DATA SOURCE</small><b>biquote API</b></div>
+  <div class="metric"><small>CLOSED CANDLES</small><b id="count">—</b></div>
+ </div>
+ <div style="margin-top:12px"><canvas id="chart"></canvas></div>
+ <p class="note">Chart uses returned OHLC candles. The current unfinished candle is excluded from signal calculations.</p>
+</section>
+<section class="panel">
+ <div class="signal"><div class="note">ANALYSIS RESULT</div><strong id="signal" class="wait">WAIT / NO TRADE</strong><div id="confidence" class="note">Run analysis after data loads.</div></div>
+ <div class="metrics">
+  <div class="metric"><small>EMA 9 / 21</small><b id="ema">—</b></div>
+  <div class="metric"><small>RSI 14</small><b id="rsi">—</b></div>
+  <div class="metric"><small>CANDLE BIAS</small><b id="bias">—</b></div>
+ </div>
+ <h3 style="font-size:15px;margin-bottom:5px">ANALYSIS DETAILS</h3><ul id="details"><li>Waiting for market data.</li></ul>
+</section>
+<section class="panel note">
+ <b>Important:</b> This is a rules-based technical analysis tool, not a guaranteed AI or profitable signal service. Forex data is not Quotex OTC data. No trade is shown when the feed is missing, stale, or confirmations disagree. Never treat a signal as a guaranteed win.
+</section>
 </main>
 <script>
-const FX=['EUR/USD','GBP/USD','USD/JPY','AUD/USD','USD/CAD','USD/CHF','NZD/USD','EUR/GBP','EUR/JPY','GBP/JPY','EUR/AUD','EUR/CAD','EUR/CHF','EUR/NZD','GBP/AUD','GBP/CAD','GBP/CHF','GBP/NZD','AUD/JPY','AUD/CAD','AUD/CHF','AUD/NZD','CAD/JPY','CHF/JPY','NZD/JPY','NZD/CAD','NZD/CHF','CAD/CHF','GBP/SGD','EUR/SGD','USD/SGD','EUR/PLN','USD/MXN','USD/ZAR','USD/TRY'];
-const OTC=['EUR/USD OTC','GBP/USD OTC','USD/JPY OTC','AUD/USD OTC','USD/CAD OTC','USD/CHF OTC','NZD/USD OTC','EUR/GBP OTC','EUR/JPY OTC','GBP/JPY OTC','AUD/JPY OTC','USD/BRL OTC'];
-let mode='forex',selected='EUR/USD',wins=0,losses=0,settled=0;
-function arr(){return mode==='forex'?FX:OTC}
-function setMode(m){mode=m;document.getElementById('forexBtn').classList.toggle('active',m==='forex');document.getElementById('otcBtn').classList.toggle('active',m==='otc');document.getElementById('listTitle').textContent=m==='forex'?'LIVE FOREX PAIRS':'QUOTEX OTC SELECTOR';document.getElementById('otcWarning').classList.toggle('hidden',m!=='otc');selected=arr()[0];render()}
-function render(){document.getElementById('pair').innerHTML=arr().map(x=>`<option ${x===selected?'selected':''}>${x}</option>`).join('');document.getElementById('pairs').innerHTML=arr().map(x=>`<div class="pair ${x===selected?'sel':''}" onclick="changePair('${x}')">${x}</div>`).join('');document.getElementById('pairLabel').textContent=selected;document.getElementById('chartTitle').textContent=selected+' '+(mode==='forex'?'LIVE':'OTC')+' CHART';document.getElementById('modeBadge').textContent=mode.toUpperCase();drawChart()}
-function changePair(p){selected=p;render();document.getElementById('result').textContent='READY';document.getElementById('reason').textContent='Market changed. Press AI ANALYZE MARKET.';document.getElementById('details').textContent=''}
-function drawChart(){let tf=document.getElementById('tf').value;document.getElementById('tfLabel').textContent=tf+'m';let clean=selected.replace(' OTC','').replace('/','');let sym=mode==='forex'?'FX:'+clean:'FX:'+clean;let url='https://s.tradingview.com/widgetembed/?symbol='+encodeURIComponent(sym)+'&interval='+tf+'&hidesidetoolbar=1&symboledit=1&saveimage=0&theme=dark&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1&locale=en';document.getElementById('chart').innerHTML='<iframe title="Market chart" src="'+url+'"></iframe>'}
+const $=id=>document.getElementById(id);
+let candles=[];
+const api='https://biquote.io/api/';
+function fmt(n){return Number(n).toFixed(5)}
+function mean(a){return a.reduce((x,y)=>x+y,0)/a.length}
 function ema(values,period){let k=2/(period+1),e=values[0];for(let i=1;i<values.length;i++)e=values[i]*k+e*(1-k);return e}
-function rsi(c,n=14){let up=0,dn=0;for(let i=c.length-n;i<c.length;i++){let d=c[i]-c[i-1];if(d>0)up+=d;else dn-=d}if(dn===0)return 100;return 100-100/(1+up/dn)}
-function macdHist(c){return (ema(c,12)-ema(c,26))-(ema(c.slice(-35),9)||0)}
-function normalize(raw){let a=Array.isArray(raw)?raw:(raw.candles||raw.data||raw.result||[]);return a.map(x=>({o:+(x.open??x.o??x[1]),h:+(x.high??x.h??x[2]),l:+(x.low??x.l??x[3]),c:+(x.close??x.c??x[4])})).filter(x=>[x.o,x.h,x.l,x.c].every(Number.isFinite)&&x.c>0)}
-async function analyze(){
- const b=document.getElementById('analyze'),res=document.getElementById('result'),why=document.getElementById('reason'),det=document.getElementById('details');
- b.disabled=true;b.textContent='ANALYZING...';res.textContent='CHECKING FEED';why.textContent='Trying the configured candle endpoint. No signal will be invented.';
- if(mode==='otc'){res.textContent='NO TRADE';why.textContent='No verified Quotex OTC candle API is configured. A public Forex feed cannot be used as OTC data.';det.textContent='OTC analysis is disabled until a genuine OTC feed is connected.';b.disabled=false;b.textContent='✦ AI ANALYZE MARKET';return}
- const s=selected.replace('/','');const interval=document.getElementById('tf').value;
- const urls=[`https://biquote.io/api/${s}/ohlc?interval=${interval}m&limit=100`,`https://biquote.io/api/${s}/ohlc?interval=${interval}&limit=100`];
- let candles=[],error='';
- for(const u of urls){try{const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const j=await r.json();candles=normalize(j);if(candles.length>=30)break;error='Feed response did not contain 30 usable candles'}catch(e){error=e.message}}
- if(candles.length<30){res.textContent='NO TRADE';why.textContent='Live candle feed could not be verified from this browser. '+(error||'Insufficient candle history.');det.textContent='Chart may still display, but signal engine needs historical OHLC candles. No fake CALL/PUT.';document.getElementById('feedStatus').textContent='Unavailable';b.disabled=false;b.textContent='✦ AI ANALYZE MARKET';return}
- const c=candles.map(x=>x.c),last=candles[candles.length-1],prev=candles[candles.length-2],r=rsi(c),e9=ema(c.slice(-40),9),e21=ema(c.slice(-60),21),e50=ema(c.slice(-100),50);
- let bull=0,bear=0,checks=[];
- if(e9>e21&&e21>e50){bull++;checks.push('EMA trend bullish')}else if(e9<e21&&e21<e50){bear++;checks.push('EMA trend bearish')}
- if(r>52){bull++;checks.push('RSI bullish')}else if(r<48){bear++;checks.push('RSI bearish')}else checks.push('RSI neutral')
- if(last.c>last.o&&last.c>prev.h){bull++;checks.push('Bullish candle breakout')}else if(last.c<last.o&&last.c<prev.l){bear++;checks.push('Bearish candle breakdown')}
- if(last.c>e9){bull++;checks.push('Price above EMA9')}else if(last.c<e9){bear++;checks.push('Price below EMA9')}
- let direction='NO TRADE';if(bull>=3&&bull-bear>=2)direction='CALL';if(bear>=3&&bear-bull>=2)direction='PUT';
- res.textContent=direction;res.style.color=direction==='CALL'?'var(--g)':direction==='PUT'?'var(--r)':'var(--y)';
- why.textContent=`Rule-based technical result for ${selected}. This is not machine-learning AI and does not predict guaranteed outcomes.`;
- det.textContent=`Checks: ${checks.join(' • ')} | RSI: ${r.toFixed(1)} | EMA9: ${e9.toFixed(5)} | EMA21: ${e21.toFixed(5)} | Candles: ${candles.length}`;
- document.getElementById('feedStatus').textContent='Candles received';b.disabled=false;b.textContent='✦ AI ANALYZE MARKET';
+function rsi(values,p=14){if(values.length<=p)return 50;let up=0,down=0;for(let i=values.length-p;i<values.length;i++){let d=values[i]-values[i-1];if(d>0)up+=d;else down-=d}if(down===0)return 100;return 100-100/(1+(up/p)/(down/p))}
+function setStatus(s){$('status').textContent=s}
+async function load(){
+ const symbol=$('symbol').value,tf=$('tf').value;
+ setStatus('Loading real OHLC candles for '+symbol+' ('+tf+') …');
+ $('signal').textContent='WAIT / NO TRADE';$('signal').className='wait';
+ try{
+  const url=api+encodeURIComponent(symbol)+'/ohlc?interval='+encodeURIComponent(tf)+'&limit=220';
+  const res=await fetch(url,{cache:'no-store'});
+  if(!res.ok)throw new Error('API HTTP '+res.status);
+  const data=await res.json();
+  if(!Array.isArray(data.bars))throw new Error('API response mein bars nahi mile');
+  candles=data.bars.filter(x=>!x.isOpen && Number.isFinite(+x.open)&&Number.isFinite(+x.high)&&Number.isFinite(+x.low)&&Number.isFinite(+x.close)).sort((a,b)=>new Date(a.openTime)-new Date(b.openTime));
+  if(candles.length<30)throw new Error('Sirf '+candles.length+' closed candles mili; kam az kam 30 darkar hain');
+  $('price').textContent=fmt(candles[candles.length-1].close);
+  $('count').textContent=candles.length;
+  const newest=new Date(candles[candles.length-1].openTime);
+  setStatus('DATA CONNECTED • '+symbol+' • '+tf+' • Last closed candle: '+newest.toLocaleString());
+  draw(); analyze();
+ }catch(e){
+  candles=[];$('price').textContent='—';$('count').textContent='0';
+  setStatus('DATA ERROR: '+e.message+'. Internet/API response check karein. Fake signal nahi diya jayega.');
+  $('signal').textContent='NO TRADE';$('signal').className='wait';
+  $('confidence').textContent='Real candle data unavailable.';
+  $('details').innerHTML='<li>Market data load nahi hua.</li>';
+  $('ema').textContent='—';$('rsi').textContent='—';$('bias').textContent='—';draw();
+ }
 }
-render();
+function draw(){
+ const c=$('chart'),ctx=c.getContext('2d'),dpr=window.devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;
+ c.width=w*dpr;c.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+ ctx.fillStyle='#09141e';ctx.fillRect(0,0,w,h);
+ if(!candles.length){ctx.fillStyle='#9db0bd';ctx.fillText('Waiting for real candles…',15,30);return}
+ let data=candles.slice(-65),lo=Math.min(...data.map(x=>+x.low)),hi=Math.max(...data.map(x=>+x.high)),pad=(hi-lo)*.08||.0001;lo-=pad;hi+=pad;
+ const y=v=>h-12-(v-lo)/(hi-lo)*(h-24),step=(w-20)/data.length,bw=Math.max(2,step*.55);
+ ctx.strokeStyle='#1b3040';ctx.lineWidth=1;
+ for(let i=1;i<4;i++){let yy=h*i/4;ctx.beginPath();ctx.moveTo(0,yy);ctx.lineTo(w,yy);ctx.stroke()}
+ data.forEach((b,i)=>{let x=10+i*step+step/2,up=+b.close>=+b.open;ctx.strokeStyle=up?'#18d69a':'#ff6377';ctx.fillStyle=ctx.strokeStyle;ctx.beginPath();ctx.moveTo(x,y(+b.high));ctx.lineTo(x,y(+b.low));ctx.stroke();let top=y(Math.max(+b.open,+b.close)),bottom=y(Math.min(+b.open,+b.close));ctx.fillRect(x-bw/2,top,bw,Math.max(1,bottom-top))});
+ ctx.fillStyle='#9db0bd';ctx.font='11px Arial';ctx.fillText(hi.toFixed(5),5,12);ctx.fillText(lo.toFixed(5),5,h-3);
+}
+function analyze(){
+ if(candles.length<30)return;
+ const close=candles.map(x=>+x.close),last=candles[candles.length-1],prev=candles[candles.length-2];
+ const e9=ema(close.slice(-80),9),e21=ema(close.slice(-100),21),rv=rsi(close,14);
+ const bull=+last.close>+last.open,bear=+last.close<+last.open;
+ const bullishBreak=+last.close>+prev.high,bearishBreak=+last.close<+prev.low;
+ let score=0,notes=[];
+ if(e9>e21){score++;notes.push('EMA 9, EMA 21 se upar hai (bullish trend).')}else{score--;notes.push('EMA 9, EMA 21 se neeche hai (bearish trend).')}
+ if(rv>=52&&rv<=68){score++;notes.push('RSI bullish momentum zone mein hai.')}else if(rv<=48&&rv>=32){score--;notes.push('RSI bearish momentum zone mein hai.')}else{notes.push('RSI neutral ya stretched hai; confirmation nahi.')}
+ if(bull&&bullishBreak){score+=2;notes.push('Bullish candle ne pichli candle ka high break kiya.')}
+ else if(bear&&bearishBreak){score-=2;notes.push('Bearish candle ne pichli candle ka low break kiya.')}
+ else notes.push('Pichli candle ke high/low ka clear breakout nahi.');
+ if(+last.close>e9){score+=.5;notes.push('Price EMA 9 ke upar hai.')}else{score-=.5;notes.push('Price EMA 9 ke neeche hai.')}
+ let result='WAIT / NO TRADE',cls='wait',confidence='Confirmations mixed or insufficient.';
+ if(score>=3){result='CALL';cls='call';confidence='Bullish confirmations: '+score.toFixed(1)+' score. Not a win-rate estimate.'}
+ else if(score<=-3){result='PUT';cls='put';confidence='Bearish confirmations: '+Math.abs(score).toFixed(1)+' score. Not a win-rate estimate.'}
+ $('signal').textContent=result;$('signal').className=cls;$('confidence').textContent=confidence;
+ $('ema').textContent=fmt(e9)+' / '+fmt(e21);$('rsi').textContent=rv.toFixed(1);$('bias').textContent=bull?'Bullish candle':bear?'Bearish candle':'Doji / flat';
+ $('details').innerHTML=notes.map(x=>'<li>'+x+'</li>').join('');
+}
+$('analyze').addEventListener('click',()=>{if(candles.length)analyze();else load()});
+$('refresh').addEventListener('click',load);
+$('symbol').addEventListener('change',load);$('tf').addEventListener('change',load);
+window.addEventListener('resize',draw);
+load();setInterval(load,60000);
 </script>
-</body></html
+</body></html>
