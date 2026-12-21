@@ -3,206 +3,165 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IRFAN SHADOW PRO</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#020a08;color:white;font-family:Arial,sans-serif}
-header{text-align:center;padding:18px;color:#39ff14;font-size:30px;font-weight:bold;text-shadow:0 0 15px #00ff44}
-.sub{text-align:center;color:#b7ffb7;margin-bottom:15px}
-nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:10px}
-button,select{background:#061a13;color:white;border:1px solid #20ff65;border-radius:9px;padding:12px;font-weight:bold}
+body{margin:0;background:#020806;color:white;font-family:Arial}
+header{text-align:center;padding:22px;color:#39ff14;font-size:27px;font-weight:bold}
+.panel{background:#091810;border:1px solid #20c85a;border-radius:13px;padding:15px;margin:12px}
+h3{color:#b6ff00}
+button,select,input{background:#07130d;color:white;border:1px solid #25e66a;border-radius:8px;padding:12px;margin:5px;max-width:100%}
 button{cursor:pointer}
-button:hover{background:#07542c}
-.panel{background:#06140f;border:1px solid #16ff55;box-shadow:0 0 10px #00ff44;border-radius:13px;padding:13px;margin:10px}
-.layout{display:grid;grid-template-columns:220px 1fr 220px;gap:10px}
-.chart{height:440px;position:relative;overflow:hidden}
-.chart iframe{width:100%;height:100%;border:0;position:relative;z-index:2}
-.tiger{position:absolute;top:30%;font-size:65px;opacity:.12;z-index:3;pointer-events:none}
-.left{left:5px}.right{right:5px}
-h3{color:#baff00;margin:5px 0 12px}
-select{width:100%;margin:5px 0}
-.item{padding:9px;border-bottom:1px solid #19452b}
-.green{color:#36ff50}
-.yellow{color:#ffe500}
-.small{font-size:12px;color:#aaa}
-.bottom{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-#login{max-width:380px;margin:100px auto;text-align:center}
-#login input{padding:13px;width:100%;margin:12px 0;background:#06140f;color:white;border:1px solid #20ff65;border-radius:8px}
+input{width:90%}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
 #dashboard{display:none}
-@media(max-width:850px){
-.layout{grid-template-columns:1fr}
-.chart{height:350px}
-.bottom{grid-template-columns:1fr}
-header{font-size:24px}
-}
+.green{color:#39ff14}
+.small{color:#aaa;font-size:12px}
+#login{max-width:400px;margin:80px auto;text-align:center}
+#chart{height:390px;width:100%;border:0}
+.result{font-size:20px;font-weight:bold;color:#ffe500}
 </style>
 </head>
 <body>
 
 <div id="login" class="panel">
-<h1 class="green">👑 IRFAN SHADOW PRO</h1>
-<p>PRIVATE LOGIN</p>
-<input id="password" type="password" placeholder="Enter Password">
-<button onclick="login()">LOGIN</button>
-<p id="error" class="small"></p>
+<h2 class="green">👑 IRFAN SHADOW PRO</h2>
+<h3>PRIVATE LOGIN</h3>
+<input id="pass" type="password" placeholder="Enter Password">
+<br><button onclick="login()">LOGIN</button>
+<p id="err"></p>
 </div>
 
 <div id="dashboard">
 <header>👑 IRFAN SHADOW PRO 👑</header>
-<div class="sub">SMART TRADING • MARKET ANALYSIS • RISK CONTROL</div>
+<p style="text-align:center;color:#aaa">PRICE ACTION • TECHNICAL • ICT / SMC</p>
 
-<nav>
-<button>Dashboard</button>
-<button onclick="showAnalysis()">Analysis</button>
-<button onclick="showStrategies()">Strategies</button>
-<button onclick="logout()">Logout</button>
-</nav>
-
-<div class="layout">
-
-<div>
 <div class="panel">
 <h3>MARKET SELECTOR</h3>
 <select id="broker">
-<option>Quotex</option>
-<option>Pocket Option</option>
-<option>IQ Option</option>
+<option>Quotex</option><option>Pocket Option</option><option>IQ Option</option>
 </select>
 <select id="market">
-<option value="live">Live Forex</option>
-<option value="otc">Quotex OTC</option>
+<option>Live Forex</option><option>Quotex OTC</option>
 </select>
-<p class="item">OTC catalog target: 62</p>
-<p class="item">Live Forex catalog target: 25</p>
-<p class="small">Market feeds must be connected and verified.</p>
-</div>
-
-<div class="panel">
-<h3>TIMEFRAME</h3>
-<select id="timeframe">
-<option>30 seconds</option>
-<option>1 minute</option>
-<option>2 minutes</option>
-<option>3 minutes</option>
-<option>5 minutes</option>
-<option>10 minutes</option>
-<option>15 minutes</option>
-<option>30 minutes</option>
-</select>
-</div>
-
-<div class="panel">
-<h3>QUICK TOOLS</h3>
-<div class="item">Price Action</div>
-<div class="item">Candlestick Analysis</div>
-<div class="item">ICT / SMC</div>
-<div class="item">Risk Management</div>
-</div>
-</div>
-
-<div>
-<div class="panel">
-<h3>LIVE CHART</h3>
-<select id="pair" onchange="changeChart()">
+<select id="pair" onchange="chartChange()">
 <option value="FX:EURUSD">EUR/USD</option>
 <option value="FX:GBPUSD">GBP/USD</option>
 <option value="FX:USDJPY">USD/JPY</option>
 <option value="FX:AUDUSD">AUD/USD</option>
 <option value="FX:USDCAD">USD/CAD</option>
 </select>
-<div class="chart">
-<span class="tiger left">🐅</span>
-<span class="tiger right">🐅</span>
-<iframe id="chart" src="https://www.tradingview.com/widgetembed/?symbol=FX%3AEURUSD&interval=1&theme=dark&style=1&locale=en&hide_top_toolbar=false&allow_symbol_change=true"></iframe>
-</div>
-<p class="small">TradingView chart. This is not the official Quotex chart.</p>
+<select id="tf">
+<option>30 seconds</option><option>1 minute</option>
+<option>2 minutes</option><option>3 minutes</option>
+<option>5 minutes</option><option>10 minutes</option>
+<option>15 minutes</option><option>30 minutes</option>
+</select>
 </div>
 
-<div class="bottom">
+<div class="panel">
+<h3>LIVE CHART</h3>
+<iframe id="chart" src="https://www.tradingview.com/widgetembed/?symbol=FX%3AEURUSD&interval=1&theme=dark&style=1"></iframe>
+<p class="small">TradingView chart. Quotex OTC feed is not connected.</p>
+</div>
+
+<div class="grid">
 <div class="panel">
 <h3>PRICE ACTION</h3>
-<p>Market Structure</p>
+<p>Market Structure: HH / HL / LH / LL</p>
 <p>BOS / CHoCH</p>
 <p>Support / Resistance</p>
+<p>Breakout / Retest</p>
 <p>Liquidity Sweep</p>
 </div>
 <div class="panel">
 <h3>TECHNICAL ANALYSIS</h3>
-<p>RSI 14</p>
-<p>EMA 20 / 50 / 200</p>
-<p>MACD</p>
-<p>ATR / Momentum</p>
+<p>RSI 14</p><p>EMA 20 / 50 / 200</p>
+<p>MACD</p><p>ATR / Momentum</p>
+</div>
+<div class="panel">
+<h3>ICT / SMC</h3>
+<p>Order Block</p><p>Fair Value Gap</p>
+<p>BSL / SSL Liquidity</p>
+<p>Displacement</p><p>Premium / Discount</p>
 </div>
 <div class="panel">
 <h3>RISK MANAGEMENT</h3>
 <p>Risk per trade: 1%</p>
 <p>Daily loss limit: 3%</p>
 <p>Maximum signals: 30</p>
-<p>Demo testing first</p>
-</div>
+<p>Demo testing recommended</p>
 </div>
 </div>
 
-<div>
 <div class="panel">
-<h3>ACCOUNT STATUS</h3>
-<p class="green">● Dashboard Active</p>
-<p>Welcome, Irfan 👑</p>
+<h3>MANUAL MARKET DATA INPUT</h3>
+<p class="small">Apni recent candle prices enter karo. Ye calculation actual entered data par hogi.</p>
+<input id="prices" placeholder="Example: 1.0820,1.0825,1.0818,1.0830">
+<br><button onclick="analyse()">RUN ANALYSIS</button>
+<div id="analysis" class="small">Waiting for candle data...</div>
 </div>
 
 <div class="panel">
 <h3>AI ANALYSIS</h3>
-<button onclick="showAnalysis()">START ANALYSIS</button>
-<p id="analysis" class="small">Waiting for verified market data.</p>
+<div id="details">Market data ka intezar hai.</div>
 </div>
 
 <div class="panel">
 <h3>AI SIGNAL</h3>
-<button onclick="showSignal()">CHECK SIGNAL</button>
-<p id="signal" class="yellow">Signal engine not connected.</p>
+<div id="signal" class="result">NOT CONFIRMED</div>
+<p class="small">No verified live feed. Do not use this demo as a live trading signal.</p>
 </div>
 
-<div class="panel">
-<h3>STRATEGY</h3>
-<p>Liquidity Sweep + CHoCH</p>
-<p>FVG + Order Block</p>
-<p>Price Action + S/R</p>
-<p>Trend + EMA confirmation</p>
-</div>
-</div>
-</div>
 </div>
 
 <script>
 const PASSWORD="IRFAN2026";
-
 function login(){
-if(document.getElementById("password").value===PASSWORD){
-document.getElementById("login").style.display="none";
-document.getElementById("dashboard").style.display="block";
-}else{
-document.getElementById("error").innerText="Wrong password";
+ if(document.getElementById("pass").value===PASSWORD){
+ document.getElementById("login").style.display="none";
+ document.getElementById("dashboard").style.display="block";
+ }else document.getElementById("err").innerText="Wrong password";
 }
-}
-function logout(){
-document.getElementById("dashboard").style.display="none";
-document.getElementById("login").style.display="block";
-document.getElementById("password").value="";
-}
-function showAnalysis(){
-document.getElementById("analysis").innerText=
-"Demo dashboard: verified data feed and analysis engine are still required. No live prediction is being generated.";
-}
-function showSignal(){
-document.getElementById("signal").innerText=
-"Signal unavailable: no verified signal engine connected. Do not trade on this demo.";
-}
-function changeChart(){
-let pair=document.getElementById("pair").value;
+function chartChange(){
+let p=document.getElementById("pair").value;
 document.getElementById("chart").src=
-"https://www.tradingview.com/widgetembed/?symbol="+
-encodeURIComponent(pair)+"&interval=1&theme=dark&style=1&locale=en&allow_symbol_change=true";
+"https://www.tradingview.com/widgetembed/?symbol="+encodeURIComponent(p)+"&interval=1&theme=dark&style=1";
+}
+function analyse(){
+let p=document.getElementById("prices").value.split(",").map(Number);
+if(p.length<5||p.some(x=>!Number.isFinite(x)||x<=0)){
+document.getElementById("analysis").innerText="Enter at least 5 valid prices.";
+return;
+}
+let avg=(a)=>a.reduce((s,x)=>s+x,0)/a.length;
+let changes=p.slice(1).map((x,i)=>x-p[i]);
+let gains=changes.filter(x=>x>0);
+let losses=changes.filter(x=>x<0).map(x=>Math.abs(x));
+let rs=losses.length?avg(gains)/(avg(losses)||0.0000001):100;
+let rsi=100-(100/(1+rs));
+let ema=(arr,n)=>{
+let k=2/(n+1),v=arr[0];
+arr.slice(1).forEach(x=>v=x*k+v*(1-k));
+return v;
+};
+let e20=ema(p,20),e50=ema(p,50);
+let trend=p[p.length-1]>e20?"UP":"DOWN";
+let direction=changes[changes.length-1]>0?"Bullish last move":"Bearish last move";
+let momentum=p[p.length-1]>p[0]?"Positive":"Negative";
+document.getElementById("analysis").innerHTML=
+"RSI (calculated): "+rsi.toFixed(2)+
+"<br>EMA 20 (approx): "+e20.toFixed(5)+
+"<br>EMA 50 (approx): "+e50.toFixed(5)+
+"<br>Short trend: "+trend+
+"<br>Last move: "+direction+
+"<br>Overall momentum: "+momentum;
+document.getElementById("details").innerText=
+"Entered prices analysed. Trend "+trend+
+". RSI "+rsi.toFixed(2)+". More candle history and verified live data are needed for reliable confirmation.";
+document.getElementById("signal").innerText=
+"NO LIVE SIGNAL — confirmation unavailable";
 }
 </script>
 </body>
