@@ -3,53 +3,64 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>IRFAN SHADOW PRO</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#070c12;color:#edf5f5;font-family:Arial,sans-serif}
-header{text-align:center;padding:22px 8px;background:#101a22;border-bottom:1px solid #00c98a}
-.logo{font-size:25px;font-weight:900;letter-spacing:2px;color:#00e6a0}
-.sub{font-size:11px;color:#9bb1ad;margin-top:7px}
-main{max-width:600px;margin:auto;padding:13px}
-.panel{background:#111c25;border:1px solid #25413d;border-radius:13px;padding:15px;margin:13px 0}
+body{margin:0;background:#070c12;color:#eef7f5;font-family:Arial,sans-serif}
+header{text-align:center;padding:22px 10px;background:#101b24;border-bottom:1px solid #00d99a}
+.logo{font-size:25px;font-weight:900;color:#00e6a0;letter-spacing:2px}
+.sub{font-size:11px;color:#9bb4ad;margin-top:7px}
+main{max-width:650px;margin:auto;padding:12px}
+.panel{background:#111c25;border:1px solid #25433d;border-radius:13px;padding:15px;margin:13px 0}
 h3{font-size:15px;color:#00e6a0;margin:0 0 13px}
 input,select,button{width:100%;padding:13px;margin:6px 0;border-radius:8px;border:1px solid #315047;background:#081219;color:white;font-size:15px}
-button{background:#00d493;color:#002016;border:0;font-weight:bold}
+button{background:#00d493;color:#002016;border:0;font-weight:bold;cursor:pointer}
+button.secondary{background:#20343b;color:#e8f5f1;border:1px solid #3b5b55}
 .hidden{display:none}
 .price{text-align:center;font-size:30px;font-weight:bold;color:#00e6a0;padding:12px}
-.status{text-align:center;background:#1b2a30;padding:12px;border-radius:8px;color:#ffd166;font-weight:bold}
+.status{text-align:center;background:#1b2a30;padding:12px;border-radius:8px;color:#ffd166;font-weight:bold;font-size:13px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
 .stat{background:#09141b;border-radius:8px;padding:12px;min-width:0}
 .stat small{display:block;color:#91aaa5;font-size:11px;margin-bottom:7px}
 .stat b{font-size:15px;overflow-wrap:anywhere}
 .module{padding:11px 2px;border-bottom:1px solid #25343b;font-size:13px;color:#c7d6d5}
 .note{font-size:12px;line-height:1.6;color:#9bb0b3}
-footer{text-align:center;color:#657b7e;font-size:11px;padding:15px}
+.chart{width:100%;height:390px;border:0;border-radius:8px;background:#080e13}
+footer{text-align:center;color:#657b7e;font-size:11px;padding:18px}
 </style>
 </head>
 <body>
 <header>
  <div class="logo">IRFAN SHADOW PRO</div>
- <div class="sub">LIVE FOREX MARKET ANALYSIS</div>
+ <div class="sub">LIVE FOREX • MARKET ANALYSIS SYSTEM</div>
 </header>
 
 <main>
 <section id="login" class="panel">
  <h3>SECURE LOGIN</h3>
- <input id="password" type="password" placeholder="Enter Password">
+ <input id="password" type="password" placeholder="Enter password">
  <button onclick="login()">LOGIN</button>
  <p id="loginError" class="note"></p>
 </section>
 
 <section id="app" class="hidden">
+
  <div class="panel">
   <h3>LIVE MARKET</h3>
+  <label class="note">Market</label>
   <select id="market" onchange="loadQuote()">
    <option value="EURUSD">EUR/USD</option>
   </select>
+  <label class="note">Analysis timeframe</label>
+  <select id="timeframe" onchange="changeChart()">
+   <option value="1">1 Minute</option>
+   <option value="5">5 Minutes</option>
+   <option value="15">15 Minutes</option>
+   <option value="30">30 Minutes</option>
+  </select>
   <div class="price" id="price">--</div>
-  <div class="status" id="connection">CONNECTING...</div>
+  <div class="status" id="connection">WAITING FOR DATA</div>
   <div class="grid">
    <div class="stat"><small>BID</small><b id="bid">--</b></div>
    <div class="stat"><small>ASK</small><b id="ask">--</b></div>
@@ -57,6 +68,15 @@ footer{text-align:center;color:#657b7e;font-size:11px;padding:15px}
    <div class="stat"><small>MARKET STATUS</small><b id="marketState">--</b></div>
   </div>
   <p class="note" id="updated">Last update: --</p>
+  <button class="secondary" onclick="loadQuote()">REFRESH LIVE PRICE</button>
+ </div>
+
+ <div class="panel">
+  <h3>LIVE CHART — EUR/USD</h3>
+  <iframe id="chart" class="chart"
+   src="https://www.tradingview.com/widgetembed/?symbol=FX%3AEURUSD&interval=1&hidesidetoolbar=1&symboledit=0&saveimage=0&toolbarbg=080e13&theme=dark&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1"
+   allowfullscreen></iframe>
+  <p class="note">Chart TradingView se hai. Broker ki price aur chart price mein farq ho sakta hai.</p>
  </div>
 
  <div class="panel">
@@ -67,41 +87,53 @@ footer{text-align:center;color:#657b7e;font-size:11px;padding:15px}
   </div>
   <br>
   <div class="status" id="signal">NO TRADE</div>
-  <p class="note" id="analysisText">Live quote ka intezar hai. Sirf ek quote se genuine CALL/PUT signal calculate nahi hota.</p>
+  <p class="note" id="analysisText">Live data ka intezar hai.</p>
   <button onclick="analyze()">ANALYZE MARKET</button>
  </div>
 
  <div class="panel">
-  <h3>ANALYSIS MODULES</h3>
-  <div class="module">Price Action — Candle feed required</div>
-  <div class="module">Candlestick Patterns — Candle feed required</div>
+  <h3>TECHNICAL ANALYSIS MODULES</h3>
+  <div class="module">Price Action — Candle data required</div>
+  <div class="module">Candlestick Patterns — Candle data required</div>
   <div class="module">Support / Resistance — Historical data required</div>
-  <div class="module">RSI / EMA / MACD — Candle feed required</div>
-  <div class="module">Liquidity / CHoCH — Candle feed required</div>
-  <div class="module">Risk Management — Always required</div>
+  <div class="module">RSI — Candle data required</div>
+  <div class="module">EMA — Candle data required</div>
+  <div class="module">MACD — Candle data required</div>
+  <div class="module">Liquidity / CHoCH — Candle data required</div>
+  <div class="module">Breakout / Breakdown — Candle data required</div>
+  <div class="module">Risk Management — Use stop loss</div>
  </div>
 
  <div class="panel">
-  <h3>IMPORTANT</h3>
-  <p class="note">Ye page live quote dikhane ki koshish karta hai. Ye verified AI trading bot nahi hai. CALL/PUT signal tab tak nahi diya jayega jab tak proper candle data available na ho. Demo par test karein; profit ya accuracy ki guarantee nahi.</p>
-  <button onclick="logout()">LOGOUT</button>
+  <h3>BOT STATUS</h3>
+  <div class="grid">
+   <div class="stat"><small>QUOTE FEED</small><b id="feedStatus">WAITING</b></div>
+   <div class="stat"><small>CANDLE FEED</small><b>NOT CONNECTED</b></div>
+   <div class="stat"><small>AI SIGNAL</small><b>NOT ACTIVE</b></div>
+   <div class="stat"><small>TRADE STATUS</small><b>NO TRADE</b></div>
+  </div>
+  <p class="note">Ye interface abhi verified automatic AI trading bot nahi hai. Historical candle data connect hone ke baad hi indicators aur real analysis calculate ki ja sakti hai. Profit ya accuracy ki guarantee nahi.</p>
+  <button class="secondary" onclick="logout()">LOGOUT</button>
  </div>
 </section>
-<footer>IRFAN SHADOW PRO • LIVE FOREX</footer>
+<footer>IRFAN SHADOW PRO • PERSONAL FOREX DASHBOARD</footer>
 </main>
 
 <script>
-const PASSWORD="618939";
+const PASSWORD="0007";
 let timer=null;
 let latestQuote=null;
+let busy=false;
 
 function login(){
- const p=document.getElementById("password").value;
- if(p===PASSWORD){
+ const entered=document.getElementById("password").value;
+ if(entered===PASSWORD){
   document.getElementById("login").classList.add("hidden");
   document.getElementById("app").classList.remove("hidden");
+  document.getElementById("loginError").textContent="";
   loadQuote();
-  timer=setInterval(loadQuote,5000);
+  if(timer)clearInterval(timer);
+  timer=setInterval(loadQuote,10000);
  }else{
   document.getElementById("loginError").textContent="Wrong password. Try again.";
  }
@@ -110,54 +142,82 @@ function login(){
 function logout(){
  if(timer)clearInterval(timer);
  timer=null;
+ latestQuote=null;
  document.getElementById("app").classList.add("hidden");
  document.getElementById("login").classList.remove("hidden");
  document.getElementById("password").value="";
 }
 
+function changeChart(){
+ const tf=document.getElementById("timeframe").value;
+ document.getElementById("chart").src=
+ "https://www.tradingview.com/widgetembed/?symbol=FX%3AEURUSD&interval="+tf+
+ "&hidesidetoolbar=1&symboledit=0&saveimage=0&toolbarbg=080e13&theme=dark&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1";
+}
+
 async function loadQuote(){
- const symbol=document.getElementById("market").value;
+ if(busy)return;
+ busy=true;
  const status=document.getElementById("connection");
- status.textContent="CONNECTING...";
+ status.textContent="CONNECTING TO LIVE API...";
  try{
   const controller=new AbortController();
   const timeout=setTimeout(()=>controller.abort(),8000);
-  const response=await fetch("https://biquote.io/api/"+symbol,{cache:"no-store",signal:controller.signal});
+  const response=await fetch("https://biquote.io/api/EURUSD",{
+   cache:"no-store",
+   signal:controller.signal
+  });
   clearTimeout(timeout);
-  if(!response.ok)throw new Error("API HTTP "+response.status);
+  if(!response.ok)throw new Error("HTTP "+response.status);
   const data=await response.json();
+  const bid=Number(data.bid);
+  const ask=Number(data.ask);
+  if(!Number.isFinite(bid)||!Number.isFinite(ask)||bid<=0||ask<=0)
+   throw new Error("Invalid price data");
 
-  if(typeof data.bid!=="number"||typeof data.ask!=="number")throw new Error("Invalid quote data");
   latestQuote=data;
-
-  document.getElementById("price").textContent=Number(data.mid||((data.bid+data.ask)/2)).toFixed(5);
-  document.getElementById("bid").textContent=data.bid;
-  document.getElementById("ask").textContent=data.ask;
-  document.getElementById("spread").textContent=data.spread??(data.ask-data.bid).toFixed(5);
+  document.getElementById("price").textContent=
+   Number(data.mid||((bid+ask)/2)).toFixed(5);
+  document.getElementById("bid").textContent=bid.toFixed(5);
+  document.getElementById("ask").textContent=ask.toFixed(5);
+  document.getElementById("spread").textContent=
+   Number(data.spread??(ask-bid)).toFixed(5);
   document.getElementById("marketState").textContent=data.marketState||"UNKNOWN";
   document.getElementById("direction").textContent=data.direction||"UNKNOWN";
-  document.getElementById("updated").textContent="Feed time: "+(data.timestamp||"Not provided");
-  status.textContent=data.stale===true?"OLD DATA — CHECK FEED":"QUOTE RECEIVED";
-  status.style.color=data.stale===true?"#ffd166":"#00e6a0";
+  document.getElementById("updated").textContent=
+   "Feed time: "+(data.timestamp||"Not provided");
+
+  const stale=data.stale===true;
+  status.textContent=stale?"OLD DATA — CHECK FEED":"LIVE QUOTE RECEIVED";
+  status.style.color=stale?"#ffd166":"#00e6a0";
+  document.getElementById("feedStatus").textContent=stale?"STALE":"CONNECTED";
   document.getElementById("signal").textContent="NO TRADE — CANDLE DATA REQUIRED";
  }catch(error){
   latestQuote=null;
-  status.textContent="API ERROR — "+error.message;
+  status.textContent="API NOT CONNECTED — "+error.message;
   status.style.color="#ff7777";
+  document.getElementById("feedStatus").textContent="ERROR";
   document.getElementById("signal").textContent="NO TRADE";
+ }finally{
+  busy=false;
  }
 }
 
 function analyze(){
+ const signal=document.getElementById("signal");
+ const info=document.getElementById("analysisText");
  if(!latestQuote){
-  document.getElementById("analysisText").textContent="Live quote available nahi. API connection check karein.";
+  signal.textContent="NO TRADE — API NOT CONNECTED";
+  info.textContent="Live quote nahi mil raha. Internet ya API connection check karein.";
   return;
  }
- document.getElementById("signal").textContent="NO TRADE — WAIT FOR CANDLE DATA";
- document.getElementById("analysisText").textContent=
- "Quote received. Source direction: "+(latestQuote.direction||"unknown")+
- ". Bid: "+latestQuote.bid+", Ask: "+latestQuote.ask+
- ". Historical OHLC candles nahi hain, is liye RSI, EMA, MACD aur candle patterns calculate nahi kiye ja sakte.";
+ signal.textContent="NO TRADE — CANDLE DATA REQUIRED";
+ info.textContent=
+ "Quote received. Direction from data source: "+
+ (latestQuote.direction||"unknown")+
+ ". Bid: "+latestQuote.bid+
+ " | Ask: "+latestQuote.ask+
+ ". Historical OHLC candles available nahi hain, is liye RSI, EMA, MACD aur candlestick patterns calculate nahi kiye ja sakte.";
 }
 </script>
 </body>
