@@ -2,137 +2,129 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>IRFAN SHADOW PRO</title>
+<title>IRFAN SHADOW PRO — Trading Dashboard</title>
+<script src="https://s3.tradingview.com/tv.js"></script>
 <style>
-:root{--bg:#071018;--panel:#101d29;--line:#203545;--txt:#e8f2f8;--muted:#9db0bd;--green:#18d69a;--red:#ff6377;--gold:#f5c451}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#071018,#0b1722);color:var(--txt);font:15px Arial,sans-serif}
-header{padding:18px 16px;border-bottom:1px solid var(--line);background:#0a1520;position:sticky;top:0;z-index:2}
-h1{margin:0;color:var(--green);font-size:22px;letter-spacing:1px}header small{color:var(--muted)}
-main{max-width:1000px;margin:auto;padding:14px;display:grid;gap:13px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:14px}
-.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+:root{--bg:#071019;--panel:#101e2b;--line:#263b4b;--txt:#edf5fa;--muted:#9eb1bf;--green:#1bd69b;--red:#ff6478;--gold:#f2c45c}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#071019,#0c1a27);color:var(--txt);font:15px Arial,sans-serif}
+header{padding:18px 14px;text-align:center;border-bottom:1px solid var(--line);background:#091521}
+h1{margin:0;color:var(--green);font-size:25px;letter-spacing:1.5px}header p{margin:7px 0 0;color:var(--muted);font-size:12px}
+main{max-width:1100px;margin:auto;padding:14px;display:grid;gap:13px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+h2{font-size:16px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}
-select,button{width:100%;padding:12px;border-radius:9px;border:1px solid #365064;background:#091621;color:var(--txt);font-size:15px}
-button{background:var(--green);color:#032219;font-weight:bold;border:0;cursor:pointer}
+select,input,button{width:100%;padding:12px;border-radius:9px;border:1px solid #365064;background:#091621;color:var(--txt);font-size:14px}
+button{background:var(--green);color:#041b13;font-weight:bold;border:0;cursor:pointer}
 button.secondary{background:#213646;color:var(--txt);border:1px solid #365064}
-#status{font-size:13px;color:var(--gold);margin-top:10px;line-height:1.5}
-.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.metric{background:#0a1620;padding:10px;border-radius:9px;border:1px solid var(--line);min-width:0}
-.metric small{display:block;color:var(--muted);font-size:11px}.metric b{display:block;margin-top:5px;font-size:15px;overflow-wrap:anywhere}
-#chart{width:100%;height:260px;display:block;background:#09141e;border-radius:9px}
-.signal{text-align:center;padding:20px 10px}.signal strong{font-size:28px;display:block;margin:7px}
+button:disabled{opacity:.55}
+#tvchart{height:470px;width:100%;border-radius:9px;overflow:hidden;background:#091621}
+.signal{text-align:center;padding:18px}.signal strong{font-size:34px;display:block;margin:8px}
 .call{color:var(--green)}.put{color:var(--red)}.wait{color:var(--gold)}
-ul{padding-left:20px;margin:8px 0;color:#cbd8e0;line-height:1.7}
-.note{font-size:12px;color:var(--muted);line-height:1.55}
-@media(max-width:520px){.metrics{grid-template-columns:1fr 1fr}.controls{grid-template-columns:1fr 1fr}#chart{height:220px}}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.metric{background:#091621;border:1px solid var(--line);padding:11px;border-radius:9px;min-width:0}
+.metric small{display:block;color:var(--muted);font-size:11px}.metric b{display:block;margin-top:6px;overflow-wrap:anywhere}
+.note{font-size:12px;line-height:1.55;color:var(--muted)}
+#status{font-size:13px;color:var(--gold);margin-top:9px;white-space:pre-wrap}
+ul{padding-left:20px;line-height:1.6;color:#d2dfe7}
+.hidden{display:none!important}
+.login{max-width:420px;margin:12vh auto;padding:22px}
+.badge{display:inline-block;padding:4px 8px;border:1px solid var(--line);border-radius:20px;color:var(--muted);font-size:11px;margin:3px}
+@media(max-width:600px){main{padding:9px}.grid{grid-template-columns:1fr 1fr}.metrics{grid-template-columns:1fr 1fr}#tvchart{height:390px}h1{font-size:21px}}
 </style>
 </head>
 <body>
-<header><h1>IRFAN SHADOW PRO</h1><small>REAL FOREX DATA • PRICE ACTION + TECHNICAL ANALYSIS</small></header>
+<section id="login" class="panel login">
+ <h1>IRFAN SHADOW PRO</h1><p class="note">Private dashboard login</p>
+ <label for="pass">PASSWORD</label><input id="pass" type="password" placeholder="Enter password">
+ <button id="loginBtn" style="margin-top:10px">LOGIN</button><div id="loginMsg" class="note" style="margin-top:9px"></div>
+ <p class="note">Note: this front-end password gate is for casual privacy only. It is not secure authentication; anyone with the source can inspect it.</p>
+</section>
+<div id="app" class="hidden">
+<header><h1>IRFAN SHADOW PRO</h1><p>TRADINGVIEW CHART • FOREX • CRYPTO • INDICES • AI-STYLE TECHNICAL ANALYSIS</p></header>
 <main>
 <section class="panel">
- <div class="controls">
-  <div><label>MARKET</label><select id="symbol"><option>EURUSD</option><option>GBPUSD</option><option>USDJPY</option><option>USDCHF</option><option>AUDUSD</option><option>USDCAD</option><option>NZDUSD</option><option>EURJPY</option><option>GBPJPY</option><option>EURGBP</option><option>XAUUSD</option></select></div>
-  <div><label>TIMEFRAME</label><select id="tf"><option value="1m">1 Minute</option><option value="5m">5 Minutes</option><option value="15m">15 Minutes</option><option value="30m">30 Minutes</option></select></div>
+ <h2>MARKET CONTROL</h2>
+ <div class="grid">
+  <div><label>MARKET CATEGORY</label><select id="category"><option value="forex">Forex</option><option value="crypto">Crypto</option><option value="indices">Indices</option><option value="stocks">Stocks</option><option value="otc">OTC / Broker symbols (manual)</option></select></div>
+  <div><label>TRADINGVIEW SYMBOL</label><select id="symbol"></select></div>
+  <div><label>TIMEFRAME</label><select id="tf"><option value="1">1 Minute</option><option value="5">5 Minutes</option><option value="15">15 Minutes</option><option value="30">30 Minutes</option><option value="60">1 Hour</option><option value="240">4 Hours</option><option value="D">1 Day</option></select></div>
+  <div><label>ANALYSIS SOURCE</label><select id="source"><option value="biquote">BiQuote OHLC (if supported)</option><option value="manual">TradingView chart only</option></select></div>
  </div>
- <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:11px">
-  <button id="analyze">ANALYZE REAL MARKET</button><button class="secondary" id="refresh">REFRESH DATA</button>
+ <div class="grid" style="margin-top:10px">
+  <button id="aiBtn">AI ANALYZE — GET SIGNAL</button><button class="secondary" id="reloadChart">RELOAD CHART</button>
  </div>
- <div id="status">Connecting to market data…</div>
+ <div id="status">Login to open dashboard.</div>
 </section>
+<section class="panel"><h2>LIVE TRADINGVIEW CHART</h2><div id="tvchart"></div><p class="note">TradingView embedded chart. Quotes may be delayed or subject to TradingView/data-provider terms. Chart symbol availability varies.</p></section>
 <section class="panel">
+ <div class="signal"><div class="note">TECHNICAL SIGNAL</div><strong id="signal" class="wait">WAIT / NO TRADE</strong><div id="confidence" class="note">Press AI Analyze to calculate from available OHLC data.</div></div>
  <div class="metrics">
   <div class="metric"><small>LAST PRICE</small><b id="price">—</b></div>
-  <div class="metric"><small>DATA SOURCE</small><b>biquote API</b></div>
-  <div class="metric"><small>CLOSED CANDLES</small><b id="count">—</b></div>
+  <div class="metric"><small>RSI 14</small><b id="rsi">—</b></div>
+  <div class="metric"><small>EMA 9 / 21</small><b id="emas">—</b></div>
+  <div class="metric"><small>TREND</small><b id="trend">—</b></div>
+  <div class="metric"><small>CANDLE</small><b id="candle">—</b></div>
+  <div class="metric"><small>SETUP SCORE</small><b id="score">—</b></div>
  </div>
- <div style="margin-top:12px"><canvas id="chart"></canvas></div>
- <p class="note">Chart uses returned OHLC candles. The current unfinished candle is excluded from signal calculations.</p>
+ <h2 style="margin-top:14px">AI EXPLANATION</h2><ul id="details"><li>Waiting for analysis.</li></ul>
 </section>
 <section class="panel">
- <div class="signal"><div class="note">ANALYSIS RESULT</div><strong id="signal" class="wait">WAIT / NO TRADE</strong><div id="confidence" class="note">Run analysis after data loads.</div></div>
- <div class="metrics">
-  <div class="metric"><small>EMA 9 / 21</small><b id="ema">—</b></div>
-  <div class="metric"><small>RSI 14</small><b id="rsi">—</b></div>
-  <div class="metric"><small>CANDLE BIAS</small><b id="bias">—</b></div>
- </div>
- <h3 style="font-size:15px;margin-bottom:5px">ANALYSIS DETAILS</h3><ul id="details"><li>Waiting for market data.</li></ul>
+ <h2>PLATFORM / BROKER GUIDE</h2>
+ <div><span class="badge">Quotex</span><span class="badge">Pocket Option</span><span class="badge">Olymp Trade</span><span class="badge">IQ Option</span><span class="badge">Deriv</span><span class="badge">Forex brokers</span></div>
+ <p class="note">Yeh broker shortcuts/labels hain, broker account connection nahi. Is page se trades place nahi hoti. Har broker ka OTC feed proprietary ho sakta hai; TradingView ya BiQuote se Quotex/Pocket Option/Olymp/IQ Option OTC prices ki matching guarantee nahi. OTC symbols ko broker ke andar manually verify karein.</p>
 </section>
-<section class="panel note">
- <b>Important:</b> This is a rules-based technical analysis tool, not a guaranteed AI or profitable signal service. Forex data is not Quotex OTC data. No trade is shown when the feed is missing, stale, or confirmations disagree. Never treat a signal as a guaranteed win.
-</section>
-</main>
+<section class="panel note"><b>Important:</b> This is a rule-based technical signal engine, not machine-learning AI. TradingView chart embed is separate from the signal data feed. If OHLC API does not support a selected symbol/timeframe or blocks browser requests, the signal panel will show an error rather than invent a signal. No accuracy or profit is guaranteed. Do not use signals as financial advice.</section>
+</main></div>
 <script>
+const PASSWORD='0007'; // Change this in source if you want another casual-access password.
 const $=id=>document.getElementById(id);
-let candles=[];
-const api='https://biquote.io/api/';
-function fmt(n){return Number(n).toFixed(5)}
-function mean(a){return a.reduce((x,y)=>x+y,0)/a.length}
-function ema(values,period){let k=2/(period+1),e=values[0];for(let i=1;i<values.length;i++)e=values[i]*k+e*(1-k);return e}
-function rsi(values,p=14){if(values.length<=p)return 50;let up=0,down=0;for(let i=values.length-p;i<values.length;i++){let d=values[i]-values[i-1];if(d>0)up+=d;else down-=d}if(down===0)return 100;return 100-100/(1+(up/p)/(down/p))}
-function setStatus(s){$('status').textContent=s}
-async function load(){
- const symbol=$('symbol').value,tf=$('tf').value;
- setStatus('Loading real OHLC candles for '+symbol+' ('+tf+') …');
- $('signal').textContent='WAIT / NO TRADE';$('signal').className='wait';
+$('loginBtn').onclick=()=>{if($('pass').value===PASSWORD){$('login').classList.add('hidden');$('app').classList.remove('hidden');setupSymbols();renderChart();$('status').textContent='Dashboard opened.'}else $('loginMsg').textContent='Wrong password.'};
+$('pass').addEventListener('keydown',e=>{if(e.key==='Enter')$('loginBtn').click()});
+const markets={
+ forex:[['EURUSD','FX:EURUSD'],['GBPUSD','FX:GBPUSD'],['USDJPY','FX:USDJPY'],['USDCHF','FX:USDCHF'],['AUDUSD','FX:AUDUSD'],['USDCAD','FX:USDCAD'],['NZDUSD','FX:NZDUSD'],['EURJPY','FX:EURJPY'],['GBPJPY','FX:GBPJPY'],['EURGBP','FX:EURGBP'],['EURAUD','FX:EURAUD'],['EURCAD','FX:EURCAD'],['EURNZD','FX:EURNZD'],['EURCHF','FX:EURCHF'],['GBPCHF','FX:GBPCHF'],['GBPAUD','FX:GBPAUD'],['GBPCAD','FX:GBPCAD'],['GBPNZD','FX:GBPNZD'],['AUDJPY','FX:AUDJPY'],['AUDNZD','FX:AUDNZD'],['AUDCAD','FX:AUDCAD'],['AUDCHF','FX:AUDCHF'],['CADJPY','FX:CADJPY'],['CADCHF','FX:CADCHF'],['CHFJPY','FX:CHFJPY'],['NZDJPY','FX:NZDJPY'],['NZDCAD','FX:NZDCAD'],['NZDCHF','FX:NZDCHF'],['XAUUSD','OANDA:XAUUSD'],['XAGUSD','OANDA:XAGUSD']],
+ crypto:[['BTCUSDT','BINANCE:BTCUSDT'],['ETHUSDT','BINANCE:ETHUSDT'],['BNBUSDT','BINANCE:BNBUSDT'],['SOLUSDT','BINANCE:SOLUSDT'],['XRPUSDT','BINANCE:XRPUSDT']],
+ indices:[['US500','OANDA:SPX500USD'],['NAS100','OANDA:NAS100USD'],['US30','OANDA:US30USD'],['GER40','OANDA:DE30EUR'],['UK100','OANDA:UK100GBP']],
+ stocks:[['AAPL','NASDAQ:AAPL'],['MSFT','NASDAQ:MSFT'],['NVDA','NASDAQ:NVDA'],['TSLA','NASDAQ:TSLA'],['AMZN','NASDAQ:AMZN']],
+ otc:[['EURUSD OTC','(Broker-specific symbol)'],['GBPUSD OTC','(Broker-specific symbol)'],['USDJPY OTC','(Broker-specific symbol)'],['Gold OTC','(Broker-specific symbol)'],['Custom OTC','(Broker-specific symbol)']]
+};
+function setupSymbols(){let cat=$('category').value,s=$('symbol');s.innerHTML='';markets[cat].forEach(([name,tv])=>{let o=document.createElement('option');o.value=tv;o.textContent=name;s.appendChild(o)});renderChart()}
+$('category').onchange=setupSymbols;
+function tvInterval(){return $('tf').value}
+function renderChart(){
+ let sym=$('symbol').value;if(!sym||sym.includes('Broker-specific')){$('tvchart').innerHTML='<div style="padding:20px;color:#9eb1bf">OTC chart symbols are broker-specific. Select a live TradingView market or enter a supported TradingView symbol manually in code.</div>';return}
+ $('tvchart').innerHTML='';
+ if(typeof TradingView==='undefined'){$('tvchart').textContent='TradingView library did not load. Check internet connection.';return}
+ new TradingView.widget({autosize:true,symbol:sym,interval:tvInterval(),timezone:'Asia/Karachi',theme:'dark',style:'1',locale:'en',toolbar_bg:'#0b1722',enable_publishing:false,hide_side_toolbar:false,allow_symbol_change:true,container_id:'tvchart'});
+}
+$('reloadChart').onclick=renderChart;$('tf').onchange=renderChart;$('symbol').onchange=renderChart;
+function ema(a,p){let k=2/(p+1),v=a[0];for(let i=1;i<a.length;i++)v=a[i]*k+v*(1-k);return v}
+function rsi(a,p=14){let up=0,dn=0;for(let i=a.length-p;i<a.length;i++){let d=a[i]-a[i-1];if(d>0)up+=d;else dn-=d}if(dn===0)return 100;return 100-100/(1+up/dn)}
+function showSignal(s,cl,msg,vals,notes){$('signal').textContent=s;$('signal').className=cl;$('confidence').textContent=msg;if(vals){$('price').textContent=vals.price;$('rsi').textContent=vals.rsi;$('emas').textContent=vals.ema;$('trend').textContent=vals.trend;$('candle').textContent=vals.candle;$('score').textContent=vals.score}$('details').innerHTML=notes.map(n=>'<li>'+n+'</li>').join('')}
+async function analyze(){
+ let raw=$('symbol').value,cat=$('category').value;
+ if(cat==='otc'||raw.includes('Broker-specific')){showSignal('NO OTC FEED','wait','Broker OTC feed is not connected.',null,['OTC prices are broker-specific and cannot be assumed from public Forex candles.','Choose a live Forex market for available OHLC analysis.']);return}
+ let symbol=raw.split(':').pop(),tf=$('tf').value;
+ $('aiBtn').disabled=true;$('aiBtn').textContent='ANALYZING...';$('status').textContent='Requesting OHLC candles from data API...';
  try{
-  const url=api+encodeURIComponent(symbol)+'/ohlc?interval='+encodeURIComponent(tf)+'&limit=220';
-  const res=await fetch(url,{cache:'no-store'});
-  if(!res.ok)throw new Error('API HTTP '+res.status);
-  const data=await res.json();
-  if(!Array.isArray(data.bars))throw new Error('API response mein bars nahi mile');
-  candles=data.bars.filter(x=>!x.isOpen && Number.isFinite(+x.open)&&Number.isFinite(+x.high)&&Number.isFinite(+x.low)&&Number.isFinite(+x.close)).sort((a,b)=>new Date(a.openTime)-new Date(b.openTime));
-  if(candles.length<30)throw new Error('Sirf '+candles.length+' closed candles mili; kam az kam 30 darkar hain');
-  $('price').textContent=fmt(candles[candles.length-1].close);
-  $('count').textContent=candles.length;
-  const newest=new Date(candles[candles.length-1].openTime);
-  setStatus('DATA CONNECTED • '+symbol+' • '+tf+' • Last closed candle: '+newest.toLocaleString());
-  draw(); analyze();
- }catch(e){
-  candles=[];$('price').textContent='—';$('count').textContent='0';
-  setStatus('DATA ERROR: '+e.message+'. Internet/API response check karein. Fake signal nahi diya jayega.');
-  $('signal').textContent='NO TRADE';$('signal').className='wait';
-  $('confidence').textContent='Real candle data unavailable.';
-  $('details').innerHTML='<li>Market data load nahi hua.</li>';
-  $('ema').textContent='—';$('rsi').textContent='—';$('bias').textContent='—';draw();
- }
+  let res=await fetch('https://biquote.io/api/'+encodeURIComponent(symbol)+'/ohlc?interval='+encodeURIComponent(tf==='D'?'1d':tf+'m')+'&limit=100',{cache:'no-store'});
+  if(!res.ok)throw new Error('OHLC API HTTP '+res.status);
+  let data=await res.json(),bars=(data.bars||[]).filter(b=>!b.isOpen).sort((a,b)=>new Date(a.openTime)-new Date(b.openTime));
+  if(bars.length<25)throw new Error('Insufficient closed candles ('+bars.length+').');
+  let close=bars.map(b=>+b.close),last=bars[bars.length-1],prev=bars[bars.length-2],e9=ema(close.slice(-50),9),e21=ema(close.slice(-70),21),rv=rsi(close);
+  let call=0,put=0,notes=[];
+  if(e9>e21){call+=2;notes.push('EMA 9 above EMA 21: bullish trend.')}else{put+=2;notes.push('EMA 9 below EMA 21: bearish trend.')}
+  if(+last.close>e9){call++;notes.push('Price above EMA 9.')}else{put++;notes.push('Price below EMA 9.')}
+  if(rv>=52&&rv<=68){call++;notes.push('RSI momentum supports bullish bias.')}else if(rv>=32&&rv<=48){put++;notes.push('RSI momentum supports bearish bias.')}else notes.push('RSI is neutral or stretched; caution.');
+  if(+last.close>+last.open&&+last.close>+prev.high){call+=2;notes.push('Bullish candle closed above previous high.')}else if(+last.close<+last.open&&+last.close<+prev.low){put+=2;notes.push('Bearish candle closed below previous low.')}else notes.push('No confirmed previous-candle breakout.');
+  let sig='WAIT / NO TRADE',cls='wait',msg='No clear directional edge; wait.';
+  if(call>=4&&call-put>=2){sig='CALL';cls='call';msg='Bullish setup score '+call+' (not a win probability).'}
+  if(put>=4&&put-call>=2){sig='PUT';cls='put';msg='Bearish setup score '+put+' (not a win probability).'}
+  showSignal(sig,cls,msg,{price:Number(last.close).toFixed(5),rsi:rv.toFixed(1),ema:Number(e9).toFixed(5)+' / '+Number(e21).toFixed(5),trend:e9>e21?'BULLISH':'BEARISH',candle:+last.close>+last.open?'BULLISH':+last.close<+last.open?'BEARISH':'DOJI',score:'CALL '+call+' / PUT '+put},notes);
+  $('status').textContent='OHLC loaded: '+bars.length+' closed candles. Chart data and signal data may be different providers.';
+ }catch(e){showSignal('DATA ERROR','wait',e.message,null,['No signal generated because data could not be verified.','Try another symbol or timeframe; never force a trade.']);$('status').textContent=e.message}
+ finally{$('aiBtn').disabled=false;$('aiBtn').textContent='AI ANALYZE — GET SIGNAL'}
 }
-function draw(){
- const c=$('chart'),ctx=c.getContext('2d'),dpr=window.devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;
- c.width=w*dpr;c.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
- ctx.fillStyle='#09141e';ctx.fillRect(0,0,w,h);
- if(!candles.length){ctx.fillStyle='#9db0bd';ctx.fillText('Waiting for real candles…',15,30);return}
- let data=candles.slice(-65),lo=Math.min(...data.map(x=>+x.low)),hi=Math.max(...data.map(x=>+x.high)),pad=(hi-lo)*.08||.0001;lo-=pad;hi+=pad;
- const y=v=>h-12-(v-lo)/(hi-lo)*(h-24),step=(w-20)/data.length,bw=Math.max(2,step*.55);
- ctx.strokeStyle='#1b3040';ctx.lineWidth=1;
- for(let i=1;i<4;i++){let yy=h*i/4;ctx.beginPath();ctx.moveTo(0,yy);ctx.lineTo(w,yy);ctx.stroke()}
- data.forEach((b,i)=>{let x=10+i*step+step/2,up=+b.close>=+b.open;ctx.strokeStyle=up?'#18d69a':'#ff6377';ctx.fillStyle=ctx.strokeStyle;ctx.beginPath();ctx.moveTo(x,y(+b.high));ctx.lineTo(x,y(+b.low));ctx.stroke();let top=y(Math.max(+b.open,+b.close)),bottom=y(Math.min(+b.open,+b.close));ctx.fillRect(x-bw/2,top,bw,Math.max(1,bottom-top))});
- ctx.fillStyle='#9db0bd';ctx.font='11px Arial';ctx.fillText(hi.toFixed(5),5,12);ctx.fillText(lo.toFixed(5),5,h-3);
-}
-function analyze(){
- if(candles.length<30)return;
- const close=candles.map(x=>+x.close),last=candles[candles.length-1],prev=candles[candles.length-2];
- const e9=ema(close.slice(-80),9),e21=ema(close.slice(-100),21),rv=rsi(close,14);
- const bull=+last.close>+last.open,bear=+last.close<+last.open;
- const bullishBreak=+last.close>+prev.high,bearishBreak=+last.close<+prev.low;
- let score=0,notes=[];
- if(e9>e21){score++;notes.push('EMA 9, EMA 21 se upar hai (bullish trend).')}else{score--;notes.push('EMA 9, EMA 21 se neeche hai (bearish trend).')}
- if(rv>=52&&rv<=68){score++;notes.push('RSI bullish momentum zone mein hai.')}else if(rv<=48&&rv>=32){score--;notes.push('RSI bearish momentum zone mein hai.')}else{notes.push('RSI neutral ya stretched hai; confirmation nahi.')}
- if(bull&&bullishBreak){score+=2;notes.push('Bullish candle ne pichli candle ka high break kiya.')}
- else if(bear&&bearishBreak){score-=2;notes.push('Bearish candle ne pichli candle ka low break kiya.')}
- else notes.push('Pichli candle ke high/low ka clear breakout nahi.');
- if(+last.close>e9){score+=.5;notes.push('Price EMA 9 ke upar hai.')}else{score-=.5;notes.push('Price EMA 9 ke neeche hai.')}
- let result='WAIT / NO TRADE',cls='wait',confidence='Confirmations mixed or insufficient.';
- if(score>=3){result='CALL';cls='call';confidence='Bullish confirmations: '+score.toFixed(1)+' score. Not a win-rate estimate.'}
- else if(score<=-3){result='PUT';cls='put';confidence='Bearish confirmations: '+Math.abs(score).toFixed(1)+' score. Not a win-rate estimate.'}
- $('signal').textContent=result;$('signal').className=cls;$('confidence').textContent=confidence;
- $('ema').textContent=fmt(e9)+' / '+fmt(e21);$('rsi').textContent=rv.toFixed(1);$('bias').textContent=bull?'Bullish candle':bear?'Bearish candle':'Doji / flat';
- $('details').innerHTML=notes.map(x=>'<li>'+x+'</li>').join('');
-}
-$('analyze').addEventListener('click',()=>{if(candles.length)analyze();else load()});
-$('refresh').addEventListener('click',load);
-$('symbol').addEventListener('change',load);$('tf').addEventListener('change',load);
-window.addEventListener('resize',draw);
-load();setInterval(load,60000);
+$('aiBtn').onclick=analyze;
 </script>
 </body></html>
